@@ -129,7 +129,16 @@ function serveStandaloneMiddleware(
   next();
 }
 
+function normalizeBasePath(raw?: string): string {
+  const trimmed = (raw || '').trim();
+  if (!trimmed || trimmed === '/' || trimmed === './') return '/';
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
 export default defineConfig(() => {
+  const pwaBase = normalizeBasePath(process.env.VITE_BASE_PATH);
+
   return {
     assetsInclude: ['**/*.glb'],
     build: {
@@ -143,6 +152,8 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         injectRegister: false,
         useCredentials: true,
+        base: pwaBase,
+        scope: pwaBase,
         includeAssets: [
           'icon.svg',
           'apple-touch-icon.png',
@@ -151,7 +162,7 @@ export default defineConfig(() => {
           'pwa-maskable-512x512.png',
         ],
         manifest: {
-          id: '/',
+          id: pwaBase,
           name: 'TriggerAtlas 3D',
           short_name: 'TriggerAtlas',
           lang: 'de',
@@ -160,24 +171,24 @@ export default defineConfig(() => {
           theme_color: '#050A14',
           background_color: '#050A14',
           display: 'standalone',
-          start_url: '/',
-          scope: '/',
+          start_url: pwaBase,
+          scope: pwaBase,
           prefer_related_applications: false,
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: `${pwaBase}pwa-192x192.png`,
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: `${pwaBase}pwa-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: `${pwaBase}pwa-maskable-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',

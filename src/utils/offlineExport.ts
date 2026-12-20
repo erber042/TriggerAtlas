@@ -35,6 +35,19 @@ export function isValidStandaloneHtml(html: string): boolean {
   return hasAppTitle && hasClosingBody && !hasExternalScriptTag;
 }
 
+function resolveCurrentHttpsAppUrl(): string {
+  if (typeof window === 'undefined' || window.location.protocol !== 'https:') {
+    return '';
+  }
+  const { origin, pathname } = window.location;
+  const cleanPath = pathname.endsWith('/index.html')
+    ? pathname.slice(0, -'index.html'.length)
+    : pathname.endsWith('/')
+      ? pathname
+      : `${pathname}/`;
+  return `${origin}${cleanPath}`;
+}
+
 /**
  * Safely inserts the originating HTTPS URL meta tag strictly within the <head>
  * prefix BEFORE the first <script> tag so inline JS bundles are never touched.
@@ -43,11 +56,7 @@ export function injectSourceWebUrlMeta(
   html: string,
   originOverride?: string,
 ): string {
-  const candidate =
-    originOverride ??
-    (typeof window !== 'undefined' && window.location.protocol === 'https:'
-      ? `${window.location.origin}/`
-      : '');
+  const candidate = originOverride ?? resolveCurrentHttpsAppUrl();
 
   if (!candidate.startsWith('https://')) {
     return html;

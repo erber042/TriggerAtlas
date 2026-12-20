@@ -123,7 +123,7 @@ export function PWAInstallBanner({
     >
       <div className="flex items-start gap-3">
         <img
-          src="/pwa-192x192.png"
+          src="./pwa-192x192.png"
           alt="TriggerAtlas 3D"
           width={44}
           height={44}
@@ -330,7 +330,7 @@ export function PWAInstallGuideModal({
               </div>
             ) : (
               <img
-                src="/pwa-192x192.png"
+                src="./pwa-192x192.png"
                 alt="TriggerAtlas 3D"
                 width={40}
                 height={40}
