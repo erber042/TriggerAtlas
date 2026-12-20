@@ -36,6 +36,6 @@ Jedes Mal, wenn du später neue Änderungen zu GitHub synchronisierst, baut und 
 
 ## Lokal auf dem PC starten (optional)
 ```bash
-npm install
+npm install --legacy-peer-deps
 npm run dev
 ```

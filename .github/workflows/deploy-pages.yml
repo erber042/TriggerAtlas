@@ -35,7 +35,7 @@ jobs:
           enablement: true
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Build TriggerAtlas 3D PWA
         env:
