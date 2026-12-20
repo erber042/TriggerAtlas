@@ -17,14 +17,12 @@ Das Projekt ist bereits vollständig für **GitHub Pages** eingerichtet. Du muss
 2. Klicke oben auf **Settings** (Einstellungen).
 3. Scrolle ganz nach unten zur **Danger Zone** → **Change repository visibility** → stelle auf **Public** um (falls es schon *Public* ist, kannst du diesen Schritt überspringen).
 
-### Schritt 3: GitHub Pages auf „GitHub Actions“ umstellen
-1. Bleibe in **Settings** und klicke im linken Menü auf **Pages**.
-2. Wähle unter **Build and deployment** bei **Source** den Eintrag **GitHub Actions** aus.
-3. Klicke oben auf den Tab **Actions**:
-   - Falls bereits ein Lauf (*Deploy TriggerAtlas 3D to GitHub Pages*) gestartet ist, warte einfach **1–2 Minuten**, bis ein grüner Haken erscheint.
-   - Falls noch kein Lauf gestartet ist, klicke links auf **Deploy TriggerAtlas 3D to GitHub Pages** und rechts auf **Run workflow** → **Run workflow**.
-4. Gehe zurück zu **Settings → Pages**: Ganz oben steht nun deine fertige HTTPS-Adresse, z. B.:
+### Schritt 3: Automatische Veröffentlichung abwarten (1–2 Minuten)
+1. Durch `enablement: true` aktiviert der Workflow **GitHub Pages** bei einem öffentlichen Repository automatisch selbst.
+2. Öffne auf GitHub oben den Tab **Actions** und warte **1–2 Minuten**, bis beim Lauf *Deploy TriggerAtlas 3D to GitHub Pages* ein grüner Haken erscheint.
+3. Klicke auf den abgeschlossenen Lauf (oder öffne **Settings → Pages**): Dort steht nun deine fertige HTTPS-Adresse, z. B.:
    `https://DEIN-NAME.github.io/DEIN-REPO/`
+4. *(Falls es wider Erwarten nicht automatisch startet: stelle unter **Settings → Pages → Source** einmalig auf **GitHub Actions** um und starte den Workflow unter **Actions → Run workflow** neu.)*
 
 ### Schritt 4: Auf dem Android-Handy als echte App installieren
 1. Öffne deine neue `https://…github.io/…`-Adresse auf dem Android-Handy in **Google Chrome**.
