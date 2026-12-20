@@ -1,0 +1,207 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Primitive Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation Blueprints
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'preferredGender', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'preferredGender', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid.size() >= 1
+        && data.uid.size() <= 128
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.preferredGender is string
+        && data.preferredGender in ['male', 'female']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBookmarkedPoint(data, userId, pointId) {
+      return data.keys().hasAll(['userId', 'pointId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'pointId', 'note', 'createdAt', 'updatedAt'])
+        && data.userId is string
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.userId == request.auth.uid
+        && data.userId == userId
+        && data.pointId is string
+        && data.pointId.size() >= 1
+        && data.pointId.size() <= 64
+        && data.pointId == pointId
+        && data.pointId.matches('^[a-zA-Z0-9_\\-]+$')
+        && (!('note' in data) || (data.note is string && data.note.size() <= 300))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPainLogEntry(data, userId) {
+      return data.keys().hasAll([
+          'userId',
+          'regionId',
+          'pointId',
+          'muscleName',
+          'painBefore',
+          'painAfter',
+          'durationSeconds',
+          'side',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId',
+          'regionId',
+          'pointId',
+          'muscleName',
+          'painBefore',
+          'painAfter',
+          'durationSeconds',
+          'side',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.userId == request.auth.uid
+        && data.userId == userId
+        && data.regionId is string
+        && data.regionId.size() >= 1
+        && data.regionId.size() <= 64
+        && data.regionId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.pointId is string
+        && data.pointId.size() >= 1
+        && data.pointId.size() <= 64
+        && data.pointId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.muscleName is string
+        && data.muscleName.size() >= 1
+        && data.muscleName.size() <= 120
+        && data.painBefore is int
+        && data.painBefore >= 1
+        && data.painBefore <= 10
+        && data.painAfter is int
+        && data.painAfter >= 1
+        && data.painAfter <= 10
+        && data.durationSeconds is int
+        && data.durationSeconds >= 0
+        && data.durationSeconds <= 3600
+        && data.side is string
+        && data.side in ['left', 'right', 'bilateral']
+        && data.notes is string
+        && data.notes.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // User Profile & Preferences
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['preferredGender', 'updatedAt']);
+
+      allow delete: if isValidId(userId) && isVerifiedOwner(userId);
+
+      // Bookmarked Trigger Points Subcollection
+      match /bookmarks/{pointId} {
+        allow get: if isValidId(userId) && isValidId(pointId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(pointId)
+          && isVerifiedOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidBookmarkedPoint(incoming(), userId, pointId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidId(pointId)
+          && isVerifiedOwner(userId)
+          && isValidBookmarkedPoint(incoming(), userId, pointId)
+          && incoming().userId == existing().userId
+          && incoming().pointId == existing().pointId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['note', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidId(pointId) && isVerifiedOwner(userId);
+      }
+
+      // Personal Pain Journal Subcollection
+      match /painLogs/{logId} {
+        allow get: if isValidId(userId) && isValidId(logId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(logId)
+          && isVerifiedOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidPainLogEntry(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidId(logId)
+          && isVerifiedOwner(userId)
+          && isValidPainLogEntry(incoming(), userId)
+          && incoming().userId == existing().userId
+          && incoming().regionId == existing().regionId
+          && incoming().pointId == existing().pointId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['painBefore', 'painAfter', 'durationSeconds', 'side', 'notes', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidId(logId) && isVerifiedOwner(userId);
+      }
+    }
+  }
+}

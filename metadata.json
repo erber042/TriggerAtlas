@@ -1,0 +1,6 @@
+{
+  "name": "TriggerAtlas 3D",
+  "description": "Interaktive 3D-Triggerpunktmassage-App mit männlichem und weiblichem Anatomiemodell, umschaltbarer Muskelansicht, Massage-Timer, Dehnübungen und Schmerztagebuch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

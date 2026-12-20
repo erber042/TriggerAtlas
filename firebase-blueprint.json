@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Persoenliche Einstellungen eines angemeldeten Nutzers (ohne oeffentliche PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "preferredGender": {
+          "type": "string",
+          "enum": ["male", "female"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "preferredGender", "createdAt", "updatedAt"]
+    },
+    "BookmarkedPoint": {
+      "title": "BookmarkedPoint",
+      "description": "Ein in der Merkliste gespeicherter Triggerpunkt eines Nutzers.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "pointId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "pointId", "createdAt", "updatedAt"]
+    },
+    "PainLogEntry": {
+      "title": "PainLogEntry",
+      "description": "Ein Eintrag im persoenlichen Schmerztagebuch zu einer Behandlung.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "regionId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "pointId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "muscleName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "painBefore": {
+          "type": "integer"
+        },
+        "painAfter": {
+          "type": "integer"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "side": {
+          "type": "string",
+          "enum": ["left", "right", "bilateral"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "regionId",
+        "pointId",
+        "muscleName",
+        "painBefore",
+        "painAfter",
+        "durationSeconds",
+        "side",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Persoenliche Nutzereinstellungen, streng auf den jeweiligen Eigentuemer beschraenkt."
+    },
+    "/users/{userId}/bookmarks/{pointId}": {
+      "schema": { "$ref": "#/entities/BookmarkedPoint" },
+      "description": "Merkliste gespeicherter Triggerpunkte unter dem Nutzerkonto."
+    },
+    "/users/{userId}/painLogs/{logId}": {
+      "schema": { "$ref": "#/entities/PainLogEntry" },
+      "description": "Persoenliche Schmerztagebuch-Eintraege unter dem Nutzerkonto."
+    }
+  }
+}
