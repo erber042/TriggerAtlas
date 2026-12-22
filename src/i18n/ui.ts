@@ -36,8 +36,10 @@ export interface UiStrings {
     showControls: string;
     hideControls: string;
     legendPainZone: string;
+    legendPrimaryPoint: string;
     legendTriggerPoint: string;
     legendActive: string;
+    hoverPrimaryPrefix: string;
     initModel: string;
     loadingMale: string;
     loadingFemale: string;
@@ -84,8 +86,11 @@ export interface UiStrings {
     breathingTipHeading: string;
     clearSelection: string;
     associatedPointsHeading: string;
+    primaryPointsHeading: string;
+    secondaryPointsHeading: string;
     matchesCount: (n: number) => string;
     selectMarkerHint: string;
+    primaryPointsHint: string;
     removeBookmarkAria: string;
     addBookmarkAria: string;
     typicalCausesHeading: string;
@@ -242,8 +247,10 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       showControls: 'Steuerung einblenden',
       hideControls: 'Steuerung ausblenden',
       legendPainZone: 'Schmerzzone',
-      legendTriggerPoint: 'Triggerpunkt',
+      legendPrimaryPoint: 'Hauptpunkt',
+      legendTriggerPoint: 'Weiterer Punkt',
       legendActive: 'Aktiv',
+      hoverPrimaryPrefix: 'Hauptpunkt',
       initModel: 'Initialisiere 3D-Körpermodell...',
       loadingMale: 'Bereite männliches 3D-Körpermodell auf...',
       loadingFemale: 'Bereite weibliches 3D-Körpermodell auf...',
@@ -294,9 +301,13 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       breathingTipHeading: 'Atemhinweis',
       clearSelection: 'Auswahl aufheben',
       associatedPointsHeading: 'Zugehörige Triggerpunkte',
+      primaryPointsHeading: 'Wahrscheinlichste Hauptpunkte',
+      secondaryPointsHeading: 'Weitere mögliche Punkte',
       matchesCount: (n) => `${n} Treffer`,
       selectMarkerHint:
         'Klicke auf einen Marker am 3D-Körper oder wähle direkt aus der Liste:',
+      primaryPointsHint:
+        'Goldene Marker am 3D-Modell sind nach Travell & Simons die wahrscheinlichsten Ausgangspunkte:',
       removeBookmarkAria: 'Aus Merkliste entfernen',
       addBookmarkAria: 'Zur Merkliste hinzufügen',
       typicalCausesHeading: 'Häufige Auslöser',
@@ -487,8 +498,10 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       showControls: 'Show controls',
       hideControls: 'Hide controls',
       legendPainZone: 'Pain Zone',
-      legendTriggerPoint: 'Trigger Point',
+      legendPrimaryPoint: 'Primary',
+      legendTriggerPoint: 'Secondary',
       legendActive: 'Active',
+      hoverPrimaryPrefix: 'Primary',
       initModel: 'Initializing 3D body model...',
       loadingMale: 'Preparing male 3D body model...',
       loadingFemale: 'Preparing female 3D body model...',
@@ -538,9 +551,13 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       breathingTipHeading: 'Breathing cue',
       clearSelection: 'Clear selection',
       associatedPointsHeading: 'Associated Trigger Points',
+      primaryPointsHeading: 'Most Likely Primary Points',
+      secondaryPointsHeading: 'Other Possible Points',
       matchesCount: (n) => `${n} matches`,
       selectMarkerHint:
         'Tap a marker on the 3D body or pick directly from the list:',
+      primaryPointsHint:
+        'Gold markers on the 3D model indicate the most likely Travell & Simons culprits:',
       removeBookmarkAria: 'Remove from saved',
       addBookmarkAria: 'Save trigger point',
       typicalCausesHeading: 'Common Triggers & Causes',
@@ -729,8 +746,10 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       showControls: '컨트롤 표시',
       hideControls: '컨트롤 숨기기',
       legendPainZone: '통증 부위',
-      legendTriggerPoint: '통증유발점',
+      legendPrimaryPoint: '핵심 포인트',
+      legendTriggerPoint: '추가 포인트',
       legendActive: '선택됨',
+      hoverPrimaryPrefix: '핵심',
       initModel: '3D 인체 모델 초기화 중...',
       loadingMale: '남성 3D 인체 모델 준비 중...',
       loadingFemale: '여성 3D 인체 모델 준비 중...',
@@ -780,9 +799,13 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       breathingTipHeading: '호흡 팁',
       clearSelection: '선택 해제',
       associatedPointsHeading: '관련 통증유발점',
+      primaryPointsHeading: '가장 유력한 핵심 포인트',
+      secondaryPointsHeading: '기타 가능한 포인트',
       matchesCount: (n) => `${n}개 지점`,
       selectMarkerHint:
         '3D 인체의 마커를 탭하거나 아래 목록에서 직접 선택하세요:',
+      primaryPointsHint:
+        '3D 모델의 골드 마커는 트래블 & 시몬스 기준 가장 흔한 원인 지점입니다:',
       removeBookmarkAria: '즐겨찾기에서 제거',
       addBookmarkAria: '즐겨찾기에 추가',
       typicalCausesHeading: '주요 원인',
@@ -969,8 +992,10 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       showControls: 'Показать панель',
       hideControls: 'Скрыть панель',
       legendPainZone: 'Зона боли',
-      legendTriggerPoint: 'Триггерная точка',
+      legendPrimaryPoint: 'Основная',
+      legendTriggerPoint: 'Дополнительная',
       legendActive: 'Активна',
+      hoverPrimaryPrefix: 'Основная',
       initModel: 'Инициализация 3D-модели тела...',
       loadingMale: 'Подготовка мужской 3D-модели...',
       loadingFemale: 'Подготовка женской 3D-модели...',
@@ -1021,9 +1046,13 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       breathingTipHeading: 'Рекомендация по дыханию',
       clearSelection: 'Снять выбор',
       associatedPointsHeading: 'Связанные триггерные точки',
+      primaryPointsHeading: 'Наиболее вероятные основные точки',
+      secondaryPointsHeading: 'Другие возможные точки',
       matchesCount: (n) => `Найдено: ${n}`,
       selectMarkerHint:
         'Нажмите на маркер на 3D-модели или выберите точку из списка:',
+      primaryPointsHint:
+        'Золотые маркеры на 3D-модели — наиболее частые источники боли по Трэвелл и Симонсу:',
       removeBookmarkAria: 'Удалить из избранного',
       addBookmarkAria: 'Добавить в избранное',
       typicalCausesHeading: 'Частые причины',
@@ -1214,8 +1243,10 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       showControls: 'Zobrazit ovládání',
       hideControls: 'Skrýt ovládání',
       legendPainZone: 'Zóna bolesti',
-      legendTriggerPoint: 'Spoušťový bod',
+      legendPrimaryPoint: 'Hlavní bod',
+      legendTriggerPoint: 'Další bod',
       legendActive: 'Aktivní',
+      hoverPrimaryPrefix: 'Hlavní',
       initModel: 'Inicializace 3D modelu těla...',
       loadingMale: 'Příprava mužského 3D modelu těla...',
       loadingFemale: 'Příprava ženského 3D modelu těla...',
@@ -1266,9 +1297,13 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       breathingTipHeading: 'Tip k dýchání',
       clearSelection: 'Zrušit výběr',
       associatedPointsHeading: 'Související spoušťové body',
+      primaryPointsHeading: 'Nejpravděpodobnější hlavní body',
+      secondaryPointsHeading: 'Další možné body',
       matchesCount: (n) => `Výsledků: ${n}`,
       selectMarkerHint:
         'Klepněte na bod na 3D modelu těla nebo vyberte přímo ze seznamu:',
+      primaryPointsHint:
+        'Zlaté značky na 3D modelu označují nejčastější zdroje bolesti podle Travellové a Simonse:',
       removeBookmarkAria: 'Odebrat z uložených',
       addBookmarkAria: 'Přidat do uložených',
       typicalCausesHeading: 'Časté spouštěče',

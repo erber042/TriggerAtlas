@@ -96,17 +96,33 @@ export function SidePanel({
     [localizedPointMap, logModalPointId],
   );
 
-  const regionPoints = useMemo(() => {
-    if (!selectedRegion) return [];
+  const { primaryRegionPoints, secondaryRegionPoints } = useMemo(() => {
+    if (!selectedRegion) {
+      return { primaryRegionPoints: [], secondaryRegionPoints: [] };
+    }
+    const primarySet = new Set(selectedRegion.primaryTriggerPointIds);
     const seen = new Set<string>();
-    const list: LocalizedTriggerPoint[] = [];
-    for (const id of selectedRegion.triggerPointIds) {
+    const primary: LocalizedTriggerPoint[] = [];
+    const secondary: LocalizedTriggerPoint[] = [];
+
+    for (const id of selectedRegion.primaryTriggerPointIds) {
       if (seen.has(id)) continue;
       seen.add(id);
       const found = localizedPointMap.get(id);
-      if (found) list.push(found);
+      if (found) primary.push(found);
     }
-    return list;
+
+    for (const id of selectedRegion.triggerPointIds) {
+      if (seen.has(id) || primarySet.has(id)) continue;
+      seen.add(id);
+      const found = localizedPointMap.get(id);
+      if (found) secondary.push(found);
+    }
+
+    return {
+      primaryRegionPoints: primary,
+      secondaryRegionPoints: secondary,
+    };
   }, [selectedRegion, localizedPointMap]);
 
   const bookmarkedIds = useMemo(
@@ -386,79 +402,157 @@ export function SidePanel({
                   </p>
                 </div>
 
-                <div className="border-t border-[#38E8FF]/20 pt-4">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-semibold text-[#F0F7FF]">
-                      {ui.panel.associatedPointsHeading}
-                    </h3>
-                    <span className="font-mono text-xs tabular-nums text-[#38E8FF]">
-                      {ui.panel.matchesCount(regionPoints.length)}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-[#A9C2DB]">
-                    {ui.panel.selectMarkerHint}
-                  </p>
+                <div className="space-y-5 border-t border-[#38E8FF]/20 pt-4">
+                  {/* Section 1: Most Likely Primary Points (Travell & Simons) */}
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-sm font-semibold text-[#FACC15]">
+                        {ui.panel.primaryPointsHeading}
+                      </h3>
+                      <span className="font-mono text-xs font-semibold tabular-nums text-[#FACC15]">
+                        {primaryRegionPoints.length}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-[#A9C2DB]">
+                      {ui.panel.primaryPointsHint}
+                    </p>
 
-                  <div className="mt-3 space-y-2.5">
-                    {regionPoints.map((tp) => {
-                      const saved = bookmarkedIds.has(tp.id);
-                      return (
-                        <div
-                          key={tp.id}
-                          className="ark-card group rounded-xl p-3.5 transition-all hover:border-[#38E8FF]/60 hover:bg-[#112540] hover:shadow-[0_0_20px_rgba(56,232,255,0.18)]"
-                        >
-                          <div className="flex items-start justify-between gap-2">
-                            <button
-                              type="button"
-                              onClick={() => onSelectPoint(tp.id, 'left')}
-                              className="flex-1 text-left"
-                            >
-                              <div className="flex items-center gap-2 text-xs text-[#38E8FF]">
-                                <span className="font-mono font-semibold">
-                                  {tp.code}
-                                </span>
-                                <span aria-hidden="true">·</span>
-                                <span className="truncate">{tp.muscleLatin}</span>
-                              </div>
-                              <div className="mt-1 text-sm font-semibold text-[#F0F7FF] group-hover:text-[#8DF2FF]">
-                                {tp.localizedMuscleName}
-                              </div>
-                              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#C2D8EE]">
-                                {tp.localizedPalpationCue}
-                              </p>
-                              <div className="mt-2 flex items-center gap-2 text-xs text-[#9BB7D4]">
-                                <span>{tp.localizedTool}</span>
-                                <span aria-hidden="true">·</span>
-                                <span className="font-mono tabular-nums">
-                                  {tp.recommendedDurationSec}s
-                                </span>
-                              </div>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => onToggleBookmark(tp.id)}
-                              className={`rounded-md p-1.5 transition-colors ${
-                                saved
-                                  ? 'text-[#FF943D] hover:text-[#FFC48A]'
-                                  : 'text-[#89A8C7] hover:text-[#F0F7FF]'
-                              }`}
-                              aria-label={
-                                saved
-                                  ? ui.panel.removeBookmarkAria
-                                  : ui.panel.addBookmarkAria
-                              }
-                            >
-                              {saved ? (
-                                <BookmarkCheck className="h-4 w-4" />
-                              ) : (
-                                <Bookmark className="h-4 w-4" />
-                              )}
-                            </button>
+                    <div className="mt-3 space-y-2.5">
+                      {primaryRegionPoints.map((tp) => {
+                        const saved = bookmarkedIds.has(tp.id);
+                        return (
+                          <div
+                            key={tp.id}
+                            className="ark-card group rounded-xl border-[#FACC15]/45 bg-[#101D33] p-3.5 transition-all hover:border-[#FACC15]/80 hover:bg-[#152642] hover:shadow-[0_0_20px_rgba(250,204,21,0.16)]"
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <button
+                                type="button"
+                                onClick={() => onSelectPoint(tp.id, 'left')}
+                                className="flex-1 text-left"
+                              >
+                                <div className="flex items-center gap-2 text-xs text-[#FACC15]">
+                                  <span className="font-mono font-semibold">
+                                    {tp.code}
+                                  </span>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="truncate">{tp.muscleLatin}</span>
+                                </div>
+                                <div className="mt-1 text-sm font-semibold text-[#F0F7FF] group-hover:text-[#FEF08A]">
+                                  {tp.localizedMuscleName}
+                                </div>
+                                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#D0E2F4]">
+                                  {tp.localizedPalpationCue}
+                                </p>
+                                <div className="mt-2 flex items-center gap-2 text-xs text-[#A9C2DB]">
+                                  <span>{tp.localizedTool}</span>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="font-mono tabular-nums">
+                                    {tp.recommendedDurationSec}s
+                                  </span>
+                                </div>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => onToggleBookmark(tp.id)}
+                                className={`rounded-md p-1.5 transition-colors ${
+                                  saved
+                                    ? 'text-[#FF943D] hover:text-[#FFC48A]'
+                                    : 'text-[#89A8C7] hover:text-[#F0F7FF]'
+                                }`}
+                                aria-label={
+                                  saved
+                                    ? ui.panel.removeBookmarkAria
+                                    : ui.panel.addBookmarkAria
+                                }
+                              >
+                                {saved ? (
+                                  <BookmarkCheck className="h-4 w-4" />
+                                ) : (
+                                  <Bookmark className="h-4 w-4" />
+                                )}
+                              </button>
+                            </div>
                           </div>
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
+                    </div>
                   </div>
+
+                  {/* Section 2: Additional Possible Trigger Points */}
+                  {secondaryRegionPoints.length > 0 && (
+                    <div className="border-t border-[#38E8FF]/15 pt-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-xs font-semibold text-[#A9C2DB]">
+                          {ui.panel.secondaryPointsHeading}
+                        </h3>
+                        <span className="font-mono text-xs tabular-nums text-[#89A8C7]">
+                          {secondaryRegionPoints.length}
+                        </span>
+                      </div>
+
+                      <div className="mt-3 space-y-2">
+                        {secondaryRegionPoints.map((tp) => {
+                          const saved = bookmarkedIds.has(tp.id);
+                          return (
+                            <div
+                              key={tp.id}
+                              className="ark-card group rounded-xl p-3 transition-all hover:border-[#38E8FF]/55 hover:bg-[#112540] hover:shadow-[0_0_16px_rgba(56,232,255,0.14)]"
+                            >
+                              <div className="flex items-start justify-between gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => onSelectPoint(tp.id, 'left')}
+                                  className="flex-1 text-left"
+                                >
+                                  <div className="flex items-center gap-2 text-xs text-[#38E8FF]/85">
+                                    <span className="font-mono font-semibold">
+                                      {tp.code}
+                                    </span>
+                                    <span aria-hidden="true">·</span>
+                                    <span className="truncate">{tp.muscleLatin}</span>
+                                  </div>
+                                  <div className="mt-0.5 text-sm font-semibold text-[#E5F2FF] group-hover:text-[#8DF2FF]">
+                                    {tp.localizedMuscleName}
+                                  </div>
+                                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#A9C2DB]">
+                                    {tp.localizedPalpationCue}
+                                  </p>
+                                  <div className="mt-1.5 flex items-center gap-2 text-xs text-[#89A8C7]">
+                                    <span>{tp.localizedTool}</span>
+                                    <span aria-hidden="true">·</span>
+                                    <span className="font-mono tabular-nums">
+                                      {tp.recommendedDurationSec}s
+                                    </span>
+                                  </div>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => onToggleBookmark(tp.id)}
+                                  className={`rounded-md p-1.5 transition-colors ${
+                                    saved
+                                      ? 'text-[#FF943D] hover:text-[#FFC48A]'
+                                      : 'text-[#89A8C7] hover:text-[#F0F7FF]'
+                                  }`}
+                                  aria-label={
+                                    saved
+                                      ? ui.panel.removeBookmarkAria
+                                      : ui.panel.addBookmarkAria
+                                  }
+                                >
+                                  {saved ? (
+                                    <BookmarkCheck className="h-4 w-4" />
+                                  ) : (
+                                    <Bookmark className="h-4 w-4" />
+                                  )}
+                                </button>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="border-t border-[#38E8FF]/20 pt-4">

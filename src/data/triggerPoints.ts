@@ -62,6 +62,8 @@ export interface PainRegion {
   cameraFocusMale: { target: Vec3Tuple; position: Vec3Tuple };
   cameraFocusFemale: { target: Vec3Tuple; position: Vec3Tuple };
   painZones: PainZoneSphere[];
+  /** The 1–2 most clinically frequent Travell & Simons trigger points for this pain region */
+  primaryTriggerPointIds: string[];
   triggerPointIds: string[];
 }
 
@@ -1133,6 +1135,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_trapezius_upper', 'trp_temporalis'],
     triggerPointIds: [
       'trp_temporalis',
       'trp_trapezius_upper',
@@ -1171,6 +1174,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
         mirrorX: false,
       },
     ],
+    primaryTriggerPointIds: ['trp_levator_scapulae', 'trp_trapezius_upper'],
     triggerPointIds: [
       'trp_trapezius_upper',
       'trp_levator_scapulae',
@@ -1210,6 +1214,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_infraspinatus', 'trp_deltoid_anterior'],
     triggerPointIds: [
       'trp_infraspinatus',
       'trp_supraspinatus',
@@ -1251,6 +1256,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_rhomboideus', 'trp_trapezius_lower'],
     triggerPointIds: [
       'trp_infraspinatus',
       'trp_supraspinatus',
@@ -1296,6 +1302,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_pectoralis_major', 'trp_pectoralis_minor'],
     triggerPointIds: [
       'trp_pectoralis_major',
       'trp_pectoralis_minor',
@@ -1332,6 +1339,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_extensor_carpi', 'trp_supinator'],
     triggerPointIds: [
       'trp_supinator',
       'trp_extensor_carpi',
@@ -1373,6 +1381,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_extensor_carpi', 'trp_adductor_pollicis'],
     triggerPointIds: [
       'trp_adductor_pollicis',
       'trp_brachialis',
@@ -1413,6 +1422,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
         mirrorX: false,
       },
     ],
+    primaryTriggerPointIds: ['trp_quadratus_lumborum', 'trp_gluteus_medius'],
     triggerPointIds: [
       'trp_quadratus_lumborum',
       'trp_erector_spinae',
@@ -1460,6 +1470,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
         mirrorX: false,
       },
     ],
+    primaryTriggerPointIds: ['trp_iliopsoas', 'trp_obliquus_externus'],
     triggerPointIds: [
       'trp_iliopsoas',
       'trp_obliquus_externus',
@@ -1496,6 +1507,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_piriformis', 'trp_gluteus_minimus'],
     triggerPointIds: [
       'trp_piriformis',
       'trp_gluteus_minimus',
@@ -1533,6 +1545,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_rectus_femoris', 'trp_vastus_lateralis'],
     triggerPointIds: [
       'trp_rectus_femoris',
       'trp_vastus_medialis',
@@ -1570,6 +1583,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_biceps_femoris', 'trp_semitendinosus'],
     triggerPointIds: [
       'trp_biceps_femoris',
       'trp_semitendinosus',
@@ -1607,6 +1621,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_tibialis_anterior', 'trp_extensor_digitorum_longus'],
     triggerPointIds: [
       'trp_tibialis_anterior',
       'trp_extensor_digitorum_longus',
@@ -1643,6 +1658,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_gastrocnemius', 'trp_soleus'],
     triggerPointIds: [
       'trp_gastrocnemius',
       'trp_soleus',

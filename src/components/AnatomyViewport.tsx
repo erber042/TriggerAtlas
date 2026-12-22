@@ -54,6 +54,7 @@ interface MarkerRuntimeEntry {
   surfaceNormal: THREE.Vector3;
   worldPos: THREE.Vector3;
   isSelected: boolean;
+  isPrimary: boolean;
   isDimmed: boolean;
   isFrontFacing: boolean;
 }
@@ -591,6 +592,26 @@ export function AnatomyViewport({
       depthTest: true,
       depthWrite: true,
     });
+    const cyanSecondaryPinMat = new THREE.MeshStandardMaterial({
+      color: 0x38e8ff,
+      emissive: 0x0ea5c6,
+      emissiveIntensity: 0.62,
+      roughness: 0.28,
+      metalness: 0.15,
+      transparent: true,
+      opacity: 0.78,
+      depthTest: true,
+      depthWrite: true,
+    });
+    const goldPinMat = new THREE.MeshStandardMaterial({
+      color: 0xfacc15,
+      emissive: 0xeab308,
+      emissiveIntensity: 1.22,
+      roughness: 0.16,
+      metalness: 0.25,
+      depthTest: true,
+      depthWrite: true,
+    });
     const amberPinMat = new THREE.MeshStandardMaterial({
       color: 0xff7a1a,
       emissive: 0xff5e00,
@@ -608,6 +629,14 @@ export function AnatomyViewport({
       depthTest: true,
       depthWrite: false,
     });
+    const ringGoldMat = new THREE.MeshBasicMaterial({
+      color: 0xfef08a,
+      transparent: true,
+      opacity: 0.94,
+      side: THREE.DoubleSide,
+      depthTest: true,
+      depthWrite: false,
+    });
     const ringAmberMat = new THREE.MeshBasicMaterial({
       color: 0xffb878,
       transparent: true,
@@ -621,7 +650,7 @@ export function AnatomyViewport({
     const cyanDimPinMat = new THREE.MeshBasicMaterial({
       color: 0x38e8ff,
       transparent: true,
-      opacity: 0.34,
+      opacity: 0.26,
       depthTest: true,
       depthWrite: false,
     });
@@ -630,14 +659,21 @@ export function AnatomyViewport({
     const cyanBackPinMat = new THREE.MeshBasicMaterial({
       color: 0x38b6d8,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.2,
+      depthTest: false,
+      depthWrite: false,
+    });
+    const goldBackPinMat = new THREE.MeshBasicMaterial({
+      color: 0xeab308,
+      transparent: true,
+      opacity: 0.34,
       depthTest: false,
       depthWrite: false,
     });
     const amberBackPinMat = new THREE.MeshBasicMaterial({
       color: 0xff8c3a,
       transparent: true,
-      opacity: 0.36,
+      opacity: 0.38,
       depthTest: false,
       depthWrite: false,
     });
@@ -697,13 +733,15 @@ export function AnatomyViewport({
 
     /**
      * Updates every visible trigger point's appearance and depth behavior against the current camera:
-     * - Facing points stay crisp & bright (amber when selected, cyan when active).
-     * - Rear-side points remain softly ghosted through the semi-transparent Holo silhouette.
-     * - Non-region points dim when "Show all points" is on alongside an active region/point.
+     * - Selected point: vivid Ark orange (1.32x + halo ring)
+     * - Primary region points (1–2 most likely): luminous gold (1.16x + halo ring)
+     * - Secondary region points: smaller, calmer cyan (0.70x, no heavy ring)
+     * - Non-region points when "Show all points" is on: softly dimmed cyan (0.48x)
      */
     function updateMarkerVisibilityForCamera() {
+      const hasActiveRegion = Boolean(stateRef.current.selectedRegionId);
       const hasActiveSelection = Boolean(
-        stateRef.current.selectedRegionId || stateRef.current.selectedPointId,
+        hasActiveRegion || stateRef.current.selectedPointId,
       );
 
       for (let i = 0; i < markerEntries.length; i++) {
@@ -717,46 +755,63 @@ export function AnatomyViewport({
         if (isFront) {
           if (entry.isSelected) {
             entry.coreMesh.material = amberPinMat;
-            entry.coreMesh.scale.setScalar(1.3);
-            entry.coreMesh.renderOrder = 22;
+            entry.coreMesh.scale.setScalar(1.32);
+            entry.coreMesh.renderOrder = 24;
 
             entry.haloRing.visible = true;
             entry.haloRing.material = ringAmberMat;
-            entry.haloRing.scale.setScalar(1.42);
+            entry.haloRing.scale.setScalar(1.44);
+            entry.haloRing.renderOrder = 25;
+            entry.haloRing.quaternion.copy(camera.quaternion);
+          } else if (entry.isPrimary) {
+            entry.coreMesh.material = goldPinMat;
+            entry.coreMesh.scale.setScalar(1.16);
+            entry.coreMesh.renderOrder = 22;
+
+            entry.haloRing.visible = true;
+            entry.haloRing.material = ringGoldMat;
+            entry.haloRing.scale.setScalar(1.22);
             entry.haloRing.renderOrder = 23;
             entry.haloRing.quaternion.copy(camera.quaternion);
           } else if (entry.isDimmed) {
             entry.coreMesh.material = cyanDimPinMat;
-            entry.coreMesh.scale.setScalar(0.56);
-            entry.coreMesh.renderOrder = 18;
+            entry.coreMesh.scale.setScalar(0.48);
+            entry.coreMesh.renderOrder = 17;
+            entry.haloRing.visible = false;
+          } else if (hasActiveRegion) {
+            entry.coreMesh.material = cyanSecondaryPinMat;
+            entry.coreMesh.scale.setScalar(0.7);
+            entry.coreMesh.renderOrder = 19;
             entry.haloRing.visible = false;
           } else {
-            const coreScale = hasActiveSelection ? 1.04 : 0.78;
-            const haloScale = hasActiveSelection ? 1.08 : 0.8;
             entry.coreMesh.material = cyanPinMat;
-            entry.coreMesh.scale.setScalar(coreScale);
+            entry.coreMesh.scale.setScalar(0.78);
             entry.coreMesh.renderOrder = 20;
 
             entry.haloRing.visible = true;
             entry.haloRing.material = ringCyanMat;
-            entry.haloRing.scale.setScalar(haloScale);
+            entry.haloRing.scale.setScalar(0.8);
             entry.haloRing.renderOrder = 21;
             entry.haloRing.quaternion.copy(camera.quaternion);
           }
         } else {
-          // Holo mode rear-side markers: softly ghosted & smaller
+          // Holo mode rear-side markers: softly ghosted with clear primary distinction
           entry.coreMesh.material = entry.isSelected
             ? amberBackPinMat
-            : cyanBackPinMat;
+            : entry.isPrimary
+              ? goldBackPinMat
+              : cyanBackPinMat;
           const backScale = entry.isSelected
             ? 0.84
-            : entry.isDimmed
-              ? 0.42
-              : hasActiveSelection
-                ? 0.6
-                : 0.5;
+            : entry.isPrimary
+              ? 0.68
+              : entry.isDimmed
+                ? 0.38
+                : hasActiveSelection
+                  ? 0.44
+                  : 0.5;
           entry.coreMesh.scale.setScalar(backScale);
-          entry.coreMesh.renderOrder = 3;
+          entry.coreMesh.renderOrder = entry.isSelected || entry.isPrimary ? 4 : 3;
           entry.haloRing.visible = false;
         }
       }
@@ -1012,6 +1067,9 @@ export function AnatomyViewport({
       }
 
       const highlightedIds = new Set<string>();
+      const primaryIds = new Set<string>(
+        activeRegion ? activeRegion.primaryTriggerPointIds : [],
+      );
       if (activeRegion) {
         for (const p of getTriggerPointsForRegion(activeRegion.id)) {
           highlightedIds.add(p.id);
@@ -1028,11 +1086,14 @@ export function AnatomyViewport({
           ? TRIGGER_POINTS.filter((tp) => highlightedIds.has(tp.id))
           : [];
 
+      const hasActiveRegion = Boolean(activeRegion);
       const hasActiveSelection = Boolean(activeRegion || ptId);
       const currentLocale = stateRef.current.locale;
+      const primaryPrefix = stateRef.current.ui.viewport.hoverPrimaryPrefix;
 
       for (const tp of pointsToRender) {
         const isSelected = tp.id === ptId;
+        const isPrimary = hasActiveRegion && primaryIds.has(tp.id);
         const isDimmed = showAll && hasActiveSelection && !highlightedIds.has(tp.id);
         const localizedTp = localizeTriggerPoint(tp, currentLocale);
         const sidesToRender: ('left' | 'right')[] = tp.bilateral
@@ -1056,36 +1117,52 @@ export function AnatomyViewport({
             markerGeoCore,
             isSelected
               ? amberPinMat
-              : isDimmed
-                ? cyanDimPinMat
-                : cyanPinMat,
+              : isPrimary
+                ? goldPinMat
+                : isDimmed
+                  ? cyanDimPinMat
+                  : hasActiveRegion
+                    ? cyanSecondaryPinMat
+                    : cyanPinMat,
           );
           coreMesh.scale.setScalar(
             isSelected
-              ? 1.3
-              : isDimmed
-                ? 0.56
-                : hasActiveSelection
-                  ? 1.04
-                  : 0.78,
+              ? 1.32
+              : isPrimary
+                ? 1.16
+                : isDimmed
+                  ? 0.48
+                  : hasActiveRegion
+                    ? 0.7
+                    : 0.78,
           );
-          coreMesh.renderOrder = isSelected ? 22 : isDimmed ? 18 : 20;
+          coreMesh.renderOrder = isSelected
+            ? 24
+            : isPrimary
+              ? 22
+              : isDimmed
+                ? 17
+                : hasActiveRegion
+                  ? 19
+                  : 20;
 
           const haloRing = new THREE.Mesh(
             markerGeoRing,
-            isSelected ? ringAmberMat : ringCyanMat,
+            isSelected ? ringAmberMat : isPrimary ? ringGoldMat : ringCyanMat,
           );
-          haloRing.visible = !isDimmed;
+          haloRing.visible = isSelected || isPrimary || (!isDimmed && !hasActiveRegion);
           haloRing.scale.setScalar(
-            isSelected ? 1.42 : hasActiveSelection ? 1.08 : 0.8,
+            isSelected ? 1.44 : isPrimary ? 1.22 : 0.8,
           );
-          haloRing.renderOrder = isSelected ? 23 : 21;
+          haloRing.renderOrder = isSelected ? 25 : isPrimary ? 23 : 21;
           haloRing.quaternion.copy(camera.quaternion);
 
           const hitMesh = new THREE.Mesh(markerGeoHit, hitMatInvisible);
           hitMesh.userData.triggerPointId = tp.id;
           hitMesh.userData.triggerSide = side;
-          hitMesh.userData.label = `${tp.code} · ${localizedTp.localizedMuscleName} (${tp.muscleLatin})`;
+          hitMesh.userData.label = isPrimary
+            ? `${primaryPrefix} · ${tp.code} · ${localizedTp.localizedMuscleName} (${tp.muscleLatin})`
+            : `${tp.code} · ${localizedTp.localizedMuscleName} (${tp.muscleLatin})`;
 
           const entry: MarkerRuntimeEntry = {
             holder,
@@ -1095,6 +1172,7 @@ export function AnatomyViewport({
             surfaceNormal: snapped.normal,
             worldPos: snapped.pos,
             isSelected,
+            isPrimary,
             isDimmed,
             isFrontFacing: true,
           };
@@ -1286,6 +1364,7 @@ export function AnatomyViewport({
         bodyHits.length > 0 ? bodyHits[0].distance : Infinity;
       const markerHits = raycaster.intersectObjects(markerHitMeshes, false);
 
+      let fallbackSecondary: THREE.Intersection | null = null;
       let fallbackDimmed: THREE.Intersection | null = null;
       for (const mh of markerHits) {
         const entry = mh.object.userData.entry as
@@ -1295,15 +1374,17 @@ export function AnatomyViewport({
         // Marker center must not lie behind the intersected front body skin
         const markerCenterDist = camera.position.distanceTo(entry.worldPos);
         if (markerCenterDist <= nearestSkinDist + 0.025) {
-          if (!entry.isDimmed) {
+          if (entry.isSelected || entry.isPrimary) {
             return mh;
           }
-          if (!fallbackDimmed) {
+          if (!entry.isDimmed && !fallbackSecondary) {
+            fallbackSecondary = mh;
+          } else if (!fallbackDimmed) {
             fallbackDimmed = mh;
           }
         }
       }
-      return fallbackDimmed;
+      return fallbackSecondary ?? fallbackDimmed;
     };
 
     const onPointerDown = (e: PointerEvent) => {
@@ -1537,11 +1618,15 @@ export function AnatomyViewport({
       markerGeoRing.dispose();
       hitMatInvisible.dispose();
       cyanPinMat.dispose();
+      cyanSecondaryPinMat.dispose();
       cyanDimPinMat.dispose();
+      goldPinMat.dispose();
       amberPinMat.dispose();
       ringCyanMat.dispose();
+      ringGoldMat.dispose();
       ringAmberMat.dispose();
       cyanBackPinMat.dispose();
+      goldBackPinMat.dispose();
       amberBackPinMat.dispose();
       envTexture?.dispose();
       renderer.dispose();

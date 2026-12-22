@@ -1477,6 +1477,7 @@ export const EXTRA_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_masseter', 'trp_temporalis'],
     triggerPointIds: [
       'trp_masseter',
       'trp_temporalis',
@@ -1513,6 +1514,7 @@ export const EXTRA_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_suboccipitales', 'trp_splenius_capitis'],
     triggerPointIds: [
       'trp_suboccipitales',
       'trp_splenius_capitis',
@@ -1549,6 +1551,7 @@ export const EXTRA_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_gluteus_minimus', 'trp_tfl'],
     triggerPointIds: [
       'trp_gluteus_minimus',
       'trp_tfl',
@@ -1585,6 +1588,7 @@ export const EXTRA_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_peroneus_longus', 'trp_abductor_hallucis'],
     triggerPointIds: [
       'trp_peroneus_longus',
       'trp_abductor_hallucis',
@@ -1629,6 +1633,7 @@ export const EXTRA_PAIN_REGIONS: PainRegion[] = [
         mirrorX: false,
       },
     ],
+    primaryTriggerPointIds: ['trp_scm', 'trp_frontalis'],
     triggerPointIds: [
       'trp_frontalis',
       'trp_scm',
@@ -1667,6 +1672,7 @@ export const EXTRA_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_scm', 'trp_scaleni'],
     triggerPointIds: [
       'trp_scm',
       'trp_digastricus',
@@ -1710,6 +1716,7 @@ export const EXTRA_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_deltoid_posterior', 'trp_teres_minor'],
     triggerPointIds: [
       'trp_deltoid_posterior',
       'trp_teres_major',
@@ -1749,6 +1756,7 @@ export const EXTRA_PAIN_REGIONS: PainRegion[] = [
         mirrorX: false,
       },
     ],
+    primaryTriggerPointIds: ['trp_serratus_post_inf', 'trp_trapezius_lower'],
     triggerPointIds: [
       'trp_serratus_post_inf',
       'trp_trapezius_lower',
@@ -1787,6 +1795,7 @@ export const EXTRA_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_adductor_magnus', 'trp_gracilis'],
     triggerPointIds: [
       'trp_adductor_magnus',
       'trp_gracilis',
@@ -1823,6 +1832,7 @@ export const EXTRA_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_rectus_femoris', 'trp_vastus_medialis'],
     triggerPointIds: [
       'trp_rectus_femoris',
       'trp_vastus_medialis',
@@ -1861,6 +1871,7 @@ export const EXTRA_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_popliteus', 'trp_gastrocnemius'],
     triggerPointIds: [
       'trp_popliteus',
       'trp_semitendinosus',
@@ -1897,6 +1908,7 @@ export const EXTRA_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
+    primaryTriggerPointIds: ['trp_extensor_digitorum_longus', 'trp_tibialis_anterior'],
     triggerPointIds: [
       'trp_extensor_digitorum_longus',
       'trp_tibialis_anterior',

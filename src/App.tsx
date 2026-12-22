@@ -474,6 +474,10 @@ function AppContent() {
               {ui.viewport.legendPainZone}
             </span>
             <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-sm bg-[#FACC15] shadow-[0_0_8px_rgba(250,204,21,0.8)]" />
+              {ui.viewport.legendPrimaryPoint}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-sm bg-[#38E8FF] shadow-[0_0_8px_rgba(56,232,255,0.75)]" />
               {ui.viewport.legendTriggerPoint}
             </span>
