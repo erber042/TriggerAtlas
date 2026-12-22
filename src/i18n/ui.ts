@@ -25,8 +25,8 @@ export interface UiStrings {
     offlineHtmlTitle: string;
   };
   viewport: {
-    holo: string;
-    skin: string;
+    allPoints: string;
+    allPointsTitle: string;
     front: string;
     back: string;
     left: string;
@@ -73,8 +73,6 @@ export interface UiStrings {
     save: string;
     pressureLabel: string;
     recommendedLabel: string;
-    holoCheckPrompt: string;
-    holoModeBtn: string;
     palpationHeading: string;
     anatomyLocationLabel: string;
     tabMassage: string;
@@ -233,8 +231,8 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       offlineHtmlTitle: 'Als Offline-HTML herunterladen',
     },
     viewport: {
-      holo: 'Holo',
-      skin: 'Haut',
+      allPoints: 'Alle Punkte',
+      allPointsTitle: 'Alle 58 Triggerpunkte ein- oder ausblenden',
       front: 'Vorne',
       back: 'Hinten',
       left: 'Links',
@@ -285,8 +283,6 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       save: 'Merken',
       pressureLabel: 'Druck',
       recommendedLabel: 'Empfohlen',
-      holoCheckPrompt: 'Punktlage räumlich im transparenten Hologramm prüfen?',
-      holoModeBtn: 'Holo-Modus',
       palpationHeading: 'So findest du den Punkt am eigenen Körper',
       anatomyLocationLabel: 'Anatomische Lage',
       tabMassage: 'Massage & Timer',
@@ -306,8 +302,8 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       typicalCausesHeading: 'Häufige Auslöser',
       welcomeHeading: 'Schmerzbereich am 3D-Modell anklicken',
       welcomeDesc:
-        'Drehe das 3D-Körpermodell frei im Raum und tippe direkt auf deine Schmerzstelle oder einen der 50 Triggerpunkte. Die Schmerzzone und alle passenden Punkte werden sofort am Körper hervorgehoben.',
-      allRegionsHeading: 'Direktwahl aller 18 Schmerzbereiche',
+        'Drehe das 3D-Holomodell frei im Raum und tippe direkt auf deine Schmerzstelle. Die passende Schmerzzone und ihre Triggerpunkte erscheinen sofort — über „Alle Punkte“ kannst du jederzeit alle 58 Punkte einblenden.',
+      allRegionsHeading: 'Direktwahl aller 26 Schmerzbereiche',
       pointsShort: (n) => `${n} Pkt.`,
       searchHeading: 'Schmerz- & Muskelsuche',
       searchDesc:
@@ -480,8 +476,8 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       offlineHtmlTitle: 'Download standalone Offline HTML',
     },
     viewport: {
-      holo: 'Holo',
-      skin: 'Skin',
+      allPoints: 'All Points',
+      allPointsTitle: 'Show or hide all 58 trigger points',
       front: 'Front',
       back: 'Back',
       left: 'Left',
@@ -531,8 +527,6 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       save: 'Save',
       pressureLabel: 'Pressure',
       recommendedLabel: 'Recommended',
-      holoCheckPrompt: 'Inspect point depth in transparent hologram mode?',
-      holoModeBtn: 'Holo Mode',
       palpationHeading: 'How to locate this point on your body',
       anatomyLocationLabel: 'Anatomical location',
       tabMassage: 'Massage & Timer',
@@ -552,8 +546,8 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       typicalCausesHeading: 'Common Triggers & Causes',
       welcomeHeading: 'Tap a pain area on the 3D body',
       welcomeDesc:
-        'Rotate the 3D body freely and tap directly on your painful region or any of the 50 trigger points. The referred pain zone and matching points highlight immediately.',
-      allRegionsHeading: 'All 18 Pain Regions',
+        'Rotate the 3D hologram freely and tap directly on your painful area. The matching pain zone and its trigger points appear right away — toggle "All Points" anytime to view all 58 points.',
+      allRegionsHeading: 'All 26 Pain Regions',
       pointsShort: (n) => `${n} pts`,
       searchHeading: 'Pain & Muscle Search',
       searchDesc:
@@ -724,8 +718,8 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       offlineHtmlTitle: '오프라인 HTML 파일 다운로드',
     },
     viewport: {
-      holo: '홀로',
-      skin: '피부',
+      allPoints: '전체 포인트',
+      allPointsTitle: '58개 통증유발점 모두 표시/숨기기',
       front: '앞면',
       back: '뒷면',
       left: '왼쪽',
@@ -775,8 +769,6 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       save: '저장',
       pressureLabel: '압력',
       recommendedLabel: '권장',
-      holoCheckPrompt: '투명 홀로그램 모드에서 지점 위치를 입체적으로 확인하시겠습니까?',
-      holoModeBtn: '홀로 모드',
       palpationHeading: '내 몸에서 정확히 찾는 법',
       anatomyLocationLabel: '해부학적 위치',
       tabMassage: '마사지 & 타이머',
@@ -796,8 +788,8 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       typicalCausesHeading: '주요 원인',
       welcomeHeading: '3D 모델에서 통증 부위를 선택하세요',
       welcomeDesc:
-        '3D 인체 모델을 자유롭게 회전하며 아픈 부위나 50개의 통증유발점 중 하나를 직접 탭하세요. 연관통 구역과 핵심 지점이 즉시 강조 표시됩니다.',
-      allRegionsHeading: '전체 18개 통증 부위 바로가기',
+        '3D 홀로그램 모델을 자유롭게 회전하며 아픈 부위를 직접 탭하세요. 해당 통증 구역과 핵심 유발점이 즉시 표시되며, “전체 포인트”로 58개 지점을 한 번에 볼 수 있습니다.',
+      allRegionsHeading: '전체 26개 통증 부위 바로가기',
       pointsShort: (n) => `${n}개`,
       searchHeading: '통증 및 근육 검색',
       searchDesc:
@@ -966,8 +958,8 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       offlineHtmlTitle: 'Скачать автономный Офлайн-HTML',
     },
     viewport: {
-      holo: 'Голо',
-      skin: 'Кожа',
+      allPoints: 'Все точки',
+      allPointsTitle: 'Показать или скрыть все 58 триггерных точек',
       front: 'Спереди',
       back: 'Сзади',
       left: 'Слева',
@@ -1018,9 +1010,6 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       save: 'Сохранить',
       pressureLabel: 'Нажим',
       recommendedLabel: 'Рекомендуется',
-      holoCheckPrompt:
-        'Проверить расположение точки в прозрачном голографическом режиме?',
-      holoModeBtn: 'Голо-режим',
       palpationHeading: 'Как найти эту точку на своём теле',
       anatomyLocationLabel: 'Анатомическое расположение',
       tabMassage: 'Массаж и таймер',
@@ -1040,8 +1029,8 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       typicalCausesHeading: 'Частые причины',
       welcomeHeading: 'Нажмите на область боли на 3D-модели',
       welcomeDesc:
-        'Свободно вращайте 3D-модель и нажимайте прямо на болезненную область или любую из 50 триггерных точек. Зона боли и нужные точки сразу подсветятся на теле.',
-      allRegionsHeading: 'Все 18 областей боли',
+        'Свободно вращайте 3D-голограмму и нажимайте прямо на болезненную область. Зона боли и нужные триггерные точки появятся сразу — а кнопка «Все точки» покажет все 58 точек.',
+      allRegionsHeading: 'Все 26 областей боли',
       pointsShort: (n) => `${n} тчк.`,
       searchHeading: 'Поиск боли и мышц',
       searchDesc:
@@ -1187,6 +1176,251 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
       diagPromptReady: 'Готов (1 клик)',
       diagPromptManual: 'Через меню Chrome (⋮)',
       diagPromptBlocked: 'Заблокирован в этом режиме',
+    },
+  },
+
+  cs: {
+    documentTitle: 'TriggerAtlas 3D — Interaktivní masáž spoušťových bodů a anatomie',
+    languageAriaLabel: 'Vybrat jazyk',
+    nav: {
+      atlas: 'Atlas těla',
+      atlasShort: 'Atlas',
+      search: 'Hledání bolesti',
+      searchShort: 'Hledat',
+      bookmarks: 'Uložené',
+      bookmarksShort: 'Uložené',
+      bookmarksShortCount: (n) => `Uložené (${n})`,
+      journal: 'Deník bolesti',
+      journalShort: 'Deník',
+      mainNavAria: 'Hlavní navigace',
+    },
+    header: {
+      male: 'Muž',
+      maleShort: 'Muž',
+      female: 'Žena',
+      femaleShort: 'Žena',
+      offlineHtml: 'Offline HTML',
+      offlineHtmlTitle: 'Stáhnout jako samostatný offline HTML soubor',
+    },
+    viewport: {
+      allPoints: 'Všechny body',
+      allPointsTitle: 'Zobrazit nebo skrýt všech 58 spoušťových bodů',
+      front: 'Zepředu',
+      back: 'Zezadu',
+      left: 'Zleva',
+      right: 'Zprava',
+      resetViewAria: 'Obnovit pohled',
+      resetCameraAria: 'Obnovit kameru',
+      showControls: 'Zobrazit ovládání',
+      hideControls: 'Skrýt ovládání',
+      legendPainZone: 'Zóna bolesti',
+      legendTriggerPoint: 'Spoušťový bod',
+      legendActive: 'Aktivní',
+      initModel: 'Inicializace 3D modelu těla...',
+      loadingMale: 'Příprava mužského 3D modelu těla...',
+      loadingFemale: 'Příprava ženského 3D modelu těla...',
+      embeddedOfflineHint: 'Vestavěný 3D model těla (funkční offline)',
+      reloadBtn: 'Načíst znovu',
+      contextLostTitle: '3D zobrazení pozastaveno',
+      contextLostDesc:
+        'Prohlížeč přerušil kontext WebGL. Pro pokračování prosím obnovte zobrazení.',
+      contextLostBtn: 'Obnovit zobrazení',
+      webglUnavailable: 'WebGL je v tomto prohlížeči zakázáno nebo není dostupné.',
+      webglStartFailed: (d) =>
+        `Na tomto zařízení se nepodařilo spustit WebGL (${d}).`,
+      webglContextLost: (v, g) => `Kontext WebGL byl ztracen (${v} · ${g}).`,
+      webglContextInterrupted: (v, g) =>
+        `Kontext WebGL byl přerušen (${v} · ${g}).`,
+      webglInvalidSize: (w, h, v) =>
+        `Neplatná velikost 3D plochy (${w}×${h} px · ${v}).`,
+      webglErrorCode: (c, v, g) => `Grafická chyba WebGL 0x${c} (${v} · ${g}).`,
+      webglRenderError: (m, v, g) => `Chyba 3D vykreslování: ${m} (${v} · ${g}).`,
+      webglModelError: (m) => `Nepodařilo se načíst 3D model těla (${m}).`,
+    },
+    sheet: {
+      searchTitle: 'Hledání bolesti a svalů',
+      searchSubtitle: 'Najděte příznaky nebo odborné názvy',
+      bookmarksTitle: 'Uložené spoušťové body',
+      bookmarksSubtitle: (n) => `${n} uloženo v zařízení`,
+      journalTitle: 'Deník bolesti',
+      journalSubtitle: (n) => `Zaznamenáno ošetření: ${n}`,
+      regionSubtitle: (m, c) => `${m} · ${c} spoušťových bodů`,
+      defaultTitle: 'Klepněte na bolestivou oblast na těle',
+      defaultSubtitle: 'Vytáhněte nahoru pro seznam oblastí',
+    },
+    panel: {
+      backToRegion: (t) => `Zpět na: ${t}`,
+      backToOverview: 'Zpět na přehled',
+      saved: 'Uloženo',
+      save: 'Uložit',
+      pressureLabel: 'Tlak',
+      recommendedLabel: 'Doporučeno',
+      palpationHeading: 'Jak bod najdete na vlastním těle',
+      anatomyLocationLabel: 'Anatomická poloha',
+      tabMassage: 'Masáž a časovač',
+      tabStretch: 'Protažení poté',
+      referredPainHeading: 'Vyzařování bolesti (Referred Pain)',
+      massageStepsHeading: 'Postup masáže krok za krokem',
+      holdDurationLabel: 'Doba výdrže',
+      stretchExecutionHeading: 'Provedení po masáži',
+      breathingTipHeading: 'Tip k dýchání',
+      clearSelection: 'Zrušit výběr',
+      associatedPointsHeading: 'Související spoušťové body',
+      matchesCount: (n) => `Výsledků: ${n}`,
+      selectMarkerHint:
+        'Klepněte na bod na 3D modelu těla nebo vyberte přímo ze seznamu:',
+      removeBookmarkAria: 'Odebrat z uložených',
+      addBookmarkAria: 'Přidat do uložených',
+      typicalCausesHeading: 'Časté spouštěče',
+      welcomeHeading: 'Klepněte na bolestivou oblast na 3D modelu',
+      welcomeDesc:
+        'Volně otáčejte 3D hologramem a klepněte přímo na místo bolesti. Příslušná zóna bolesti a její spoušťové body se zobrazí okamžitě — tlačítkem „Všechny body“ kdykoli zobrazíte všech 58 bodů.',
+      allRegionsHeading: 'Přímý výběr všech 26 oblastí bolesti',
+      pointsShort: (n) => `${n} b.`,
+      searchHeading: 'Hledání bolesti a svalů',
+      searchDesc:
+        'Hledejte podle příznaků, názvů svalů, kódů bodů nebo latinských termínů.',
+      searchPlaceholder: 'např. čelist, bolest hlavy, M. piriformis, IT-band, pata...',
+      searchRegionsCount: (n) => `Oblasti bolesti (${n})`,
+      searchPointsCount: (n) => `Spoušťové body (${n})`,
+      searchEmpty: 'Nebyly nalezeny žádné odpovídající oblasti ani svaly.',
+      bookmarksHeading: 'Uložené spoušťové body',
+      bookmarksDesc:
+        'Uloženo lokálně v tomto zařízení — kdykoli dostupné bez účtu.',
+      bookmarksEmptyTitle: 'Zatím žádné uložené spoušťové body',
+      bookmarksEmptyDesc:
+        'Vyberte bod na 3D modelu a klepněte na „Uložit“.',
+      bookmarkNotePlaceholder: 'Přidat vlastní poznámku...',
+      journalHeading: 'Deník bolesti',
+      journalDesc:
+        'Ošetření, doba tlaku a vývoj bolesti uložené lokálně v zařízení.',
+      addEntryBtn: 'Záznam',
+      journalEmptyTitle: 'Zatím žádná zaznamenaná ošetření',
+      journalEmptyDesc:
+        'Spusťte masáž na 3D modelu a zaznamenejte intenzitu bolesti před ošetřením a po něm.',
+      sideLeft: 'Vlevo',
+      sideRight: 'Vpravo',
+      sideBilateral: 'Oboustranně',
+      deleteEntryAria: 'Smazat záznam',
+      painRange: (b, a) => `Bolest: ${b}/10 → ${a}/10`,
+      reliefDelta: (d) => `−${d} úleva`,
+      logModalTitle: 'Zaznamenat ošetření',
+      closeAria: 'Zavřít',
+      painBeforeLabel: 'Bolest před masáží',
+      painAfterLabel: 'Bolest po masáži',
+      sideLabel: 'Strana',
+      durationSecLabel: 'Doba (s)',
+      notesOptionalLabel: 'Poznámka (volitelné)',
+      notesPlaceholder:
+        'např. tlakový bod jasně citlivý, následné protažení příjemné...',
+      cancelBtn: 'Zrušit',
+      saveEntryBtn: 'Uložit záznam',
+    },
+    timer: {
+      title: 'Časovač masáže',
+      bilateralHint: 'Se signálem v polovině pro výměnu stran',
+      unilateralHint: 'Rovnoměrný, klidný akupresurní tlak',
+      unmuteAria: 'Zapnout zvukový signál',
+      muteAria: 'Ztlumit zvukový signál',
+      unmuteTitle: 'Zapnout zvuk',
+      muteTitle: 'Ztlumit zvuk',
+      pause: 'Pauza',
+      restart: 'Spustit znovu',
+      start: 'Start',
+      resetAria: 'Vynulovat časovač',
+      resetTitle: 'Resetovat',
+      completedMsg:
+        'Fáze tlaku dokončena — nyní sval jemně uvolněte nebo protáhněte.',
+      toJournalBtn: 'Do deníku',
+      logTreatmentLink: 'Zapsat ošetření do deníku bolesti',
+    },
+    tools: {
+      'Daumen / Fingerknöchel': 'Palec / klouby prstů',
+      Massageball: 'Masážní míček',
+      Faszienrolle: 'Masážní válec',
+      Doppelball: 'Dvojmíček (arašíd)',
+    },
+    pressure: {
+      Sanft: 'Jemný',
+      Moderat: 'Střední',
+      Kräftig: 'Hluboký',
+    },
+    offlineExport: {
+      savedOk: (mb) => `Offline HTML (${mb} MB) uloženo.`,
+      saveFailed:
+        'Uložení selhalo. Uložte prosím stránku přes nabídku prohlížeče.',
+      preparing:
+        'Offline verze se právě připravuje. Zkuste to prosím za chvíli znovu.',
+      downloadFailed: (s) => `Stažení selhalo (${s}).`,
+      downloadedOk: (mb) => `Offline HTML (${mb} MB) staženo.`,
+      fetchFailed: 'Offline HTML se nepodařilo načíst.',
+    },
+    errorBoundary: {
+      title: 'Zobrazení se nepodařilo načíst',
+      fallbackMsg: 'Došlo k neočekávané chybě.',
+      reloadBtn: 'Obnovit stránku',
+    },
+    pwa: {
+      installBtn: 'Nainstalovat aplikaci',
+      installShort: 'Aplikace',
+      installAria: 'Nainstalovat jako webovou aplikaci na plochu',
+      bannerTitle: 'Nainstalovat na plochu',
+      bannerSubtitleNative:
+        'Spouštějte TriggerAtlas 3D přes celou obrazovku přímo z plochy — funguje i offline.',
+      bannerSubtitleGuide:
+        'Vytvořte si zástupce na ploše pro okamžité spuštění na celou obrazovku.',
+      installNowBtn: 'Nainstalovat',
+      howToBtn: 'Vytvořit zástupce',
+      dismissAria: 'Zavřít nabídku instalace',
+      guideTitleIOS: 'Instalace na iPhone / iPad',
+      guideTitleAndroid: 'Přidat na plochu v Androidu',
+      guideTitleDesktop: 'Nainstalovat webovou aplikaci',
+      guideStepsIOS: [
+        'Klepněte v Safari na ikonu Sdílet (□↑) na spodní liště.',
+        'Posuňte se dolů a klepněte na „Přidat na plochu“.',
+        'Potvrďte klepnutím na „Přidat“ — ikona se hned objeví na ploše.',
+      ],
+      guideStepsAndroid: [
+        'Klepněte vpravo nahoře v Google Chrome na ikonu nabídky (⋮).',
+        'Zvolte „Nainstalovat aplikaci“ nebo „Přidat na plochu“.',
+        'Potvrďte klepnutím na „Nainstalovat“ — ikona se objeví přímo na vaší ploše.',
+      ],
+      guideStepsDesktop: [
+        'Klikněte vpravo v adresním řádku prohlížeče na ikonu instalace.',
+        'Potvrďte „Nainstalovat“, abyste mohli TriggerAtlas 3D spouštět jako samostatnou aplikaci.',
+      ],
+      guideIframeHint:
+        'Tip: Otevřete aplikaci přímo v prohlížeči (ne ve vloženém náhledu), aby se zobrazil rychlý dialog pro instalaci.',
+      gotItBtn: 'Rozumím',
+      offlineBanner: 'Offline režim — aplikace i 3D modely jsou dostupné lokálně',
+      localFileTitle: 'Otevřen lokální Offline HTML soubor',
+      localFileDesc:
+        'Google Chrome z bezpečnostních důvodů blokuje „Nainstalovat aplikaci“ i přidání na plochu u lokálně uložených HTML souborů.',
+      localFileHint:
+        'Otevřete raději publikovanou HTTPS adresu v Chrome a klepněte na „Nainstalovat aplikaci“ — poté aplikace včetně obou 3D modelů poběží z plochy zcela offline.',
+      copyWebUrlBtn: 'Kopírovat webový odkaz',
+      copiedWebUrlBtn: 'Odkaz zkopírován!',
+      diagHeading: 'Kontrola PWA (Chrome)',
+      diagRefreshAria: 'Obnovit kontrolu',
+      diagChecking: 'Kontroluji podmínky prohlížeče...',
+      diagProtocolLabel: 'Adresa HTTPS',
+      diagProtocolOk: 'Aktivní',
+      diagProtocolLocal: 'Lokální soubor (blokováno)',
+      diagProtocolInsecure: 'Bez HTTPS',
+      diagWindowLabel: 'Samostatné okno prohlížeče',
+      diagWindowOk: 'Otevřeno přímo',
+      diagWindowIframe: 'Náhledový rámec (blokováno)',
+      diagManifestLabel: 'Manifest webové aplikace',
+      diagManifestOk: 'Platně načten',
+      diagManifestFail: 'Nelze načíst',
+      diagSwLabel: 'Offline Service Worker',
+      diagSwOk: 'Aktivní',
+      diagSwPending: 'Inicializuje se',
+      diagSwFail: 'Nedostupný',
+      diagPromptLabel: 'Instalační dialog Chrome',
+      diagPromptReady: 'Připraven (1 klepnutí)',
+      diagPromptManual: 'Přes nabídku Chrome (⋮)',
+      diagPromptBlocked: 'V tomto režimu blokováno',
     },
   },
 };

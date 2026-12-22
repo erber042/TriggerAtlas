@@ -1,6 +1,6 @@
 # TriggerAtlas 3D
 
-Interaktiver 3D-Triggerpunkt-Atlas mit 50 Travell-Simons-Punkten, umschaltbarem männlichem und weiblichem 3D-Modell, Massage-Timer, Dehnübungen, Schmerztagebuch und 4 Sprachen (DE, EN, KO, RU).
+Interaktiver 3D-Triggerpunkt-Atlas im Holomodus mit 58 Travell-Simons-Punkten, 26 anklickbaren Schmerzzonen, umschaltbarem männlichem und weiblichem 3D-Modell, Massage-Timer, Dehnübungen, Schmerztagebuch und 5 Sprachen (DE, EN, KO, RU, CS).
 
 ---
 

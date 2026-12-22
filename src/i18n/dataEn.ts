@@ -3,10 +3,10 @@ import type { AnatomyLocalePack } from './types';
 export const ANATOMY_EN: AnatomyLocalePack = {
   regions: {
     schlaefe_kopfschmerz: {
-      title: 'Temple & Forehead',
-      medicalRegion: 'Temporal & frontal region (tension headache)',
+      title: 'Temple & Side Head',
+      medicalRegion: 'Temporal region (tension headache)',
       summary:
-        'Temple and forehead headaches rarely originate inside the head itself — they are most often referred from myofascial trigger points in the neck and jaw.',
+        'Temple and side-of-head aches frequently originate from myofascial trigger points in the temporalis, upper neck, and jaw muscles.',
       typicalCauses: [
         'Prolonged screen work with forward head posture',
         'Unconscious jaw clenching under stress',
@@ -113,10 +113,10 @@ export const ANATOMY_EN: AnatomyLocalePack = {
       ],
     },
     bauch_leiste: {
-      title: 'Lower Abdomen & Groin',
+      title: 'Abdomen & Groin',
       medicalRegion: 'Abdominal & inguinal region',
       summary:
-        'Deep groin or lower-abdominal discomfort is closely linked to trigger points in the iliopsoas hip flexor, obliques, adductors, and rectus abdominis.',
+        'Deep abdominal or groin discomfort is closely linked to trigger points in the iliopsoas hip flexor, abdominal wall muscles, and upper adductors.',
       typicalCauses: [
         'Shortened hip flexors from prolonged sitting',
         'Intense running, kicking, or core training',
@@ -168,21 +168,21 @@ export const ANATOMY_EN: AnatomyLocalePack = {
       ],
     },
     knie_schienbein: {
-      title: 'Knee & Anterior Shin',
-      medicalRegion: 'Knee & anterior crural region',
+      title: 'Anterior Shin',
+      medicalRegion: 'Anterior crural region',
       summary:
-        'Front knee and shin discomfort often responds rapidly to releasing trigger points in the vastus muscles, rectus femoris, popliteus, and tibialis anterior.',
+        'Front shin pain and tightness along the shinbone classically arise from overloaded foot and toe dorsiflexors along the outer edge of the tibia.',
       typicalCauses: [
         'Road running in stiff or worn shoes',
         'Long standing or steep downhill hiking',
-        'Stair climbing and repetitive knee bending',
+        'Rapid mileage increases overloading the shin muscles',
       ],
     },
     wade_achillessehne: {
       title: 'Calf, Achilles & Heel',
       medicalRegion: 'Sural & calcaneal region',
       summary:
-        'Deep trigger points in the gastrocnemius and soleus are among the leading myofascial drivers of Achilles tendon and heel pain.',
+        'Deep trigger points in the gastrocnemius, soleus, and tibialis posterior are among the leading myofascial drivers of Achilles tendon and heel pain.',
       typicalCauses: [
         'Running or jumping without calf recovery',
         'Frequent wearing of raised-heel shoes',
@@ -193,11 +193,99 @@ export const ANATOMY_EN: AnatomyLocalePack = {
       title: 'Outer Ankle, Heel & Sole',
       medicalRegion: 'Lateral malleolar & plantar region',
       summary:
-        'Outer ankle aching, morning heel pain, and arch fatigue can be effectively eased by releasing the peroneus longus, soleus, and plantar foot muscles.',
+        'Outer ankle aching, morning heel pain, and arch fatigue can be effectively eased by releasing the peroneus longus, deep calf, and plantar foot muscles.',
       typicalCauses: [
         'Prior ankle sprains or rolling the ankle',
         'Standing or walking in rigid, narrow footwear',
         'High-impact running on hard pavement',
+      ],
+    },
+    stirn_vorderkopf: {
+      title: 'Forehead, Brow & Crown',
+      medicalRegion: 'Frontal & parietal region',
+      summary:
+        'Pressing forehead, eyebrow, and crown headaches are classically referred from trigger points in the frontalis, sternocleidomastoid, and suboccipital muscles.',
+      typicalCauses: [
+        'Prolonged focused screen or smartphone viewing',
+        'Neck and suboccipital tension from forward head posture',
+        'Unconscious brow furrowing under stress or glare',
+      ],
+    },
+    hals_vorn_seite: {
+      title: 'Front & Side Neck',
+      medicalRegion: 'Anterior & lateral cervical region',
+      summary:
+        'Tightness or a lump-in-the-throat feeling along the front and side of the neck commonly traces to the SCM, scalenes, and digastric muscles.',
+      typicalCauses: [
+        'Shallow upper-chest stress breathing overworking neck muscles',
+        'Long reading or desk work with a downward head tilt',
+        'Jaw clenching and tight floor-of-mouth muscles',
+      ],
+    },
+    schulter_hinten_oberarm: {
+      title: 'Posterior Shoulder & Back Arm',
+      medicalRegion: 'Posterior deltoid & brachial region',
+      summary:
+        'Sharp or deep aching across the back of the shoulder and rear upper arm commonly originates in the posterior deltoid, teres muscles, and triceps.',
+      typicalCauses: [
+        'Throwing, pulling, or overhead sports under high load',
+        'Sustained forward-reaching posture at a desk or wheel',
+        'Heavy pushing or pulling workouts without recovery stretches',
+      ],
+    },
+    mittlerer_ruecken_bws: {
+      title: 'Mid-Back & Thoracic Spine',
+      medicalRegion: 'Thoracic & infrascapular region',
+      summary:
+        'Deep, nagging mid-back pain over the lower rear ribs is frequently referred from the serratus posterior inferior, lower trapezius, and spinal erectors.',
+      typicalCauses: [
+        'Extended slouched sitting with a rounded mid-back',
+        'Twisting or lifting loads asymmetrically',
+        'Stiff ribcage mobility paired with shallow breathing',
+      ],
+    },
+    oberschenkel_innen: {
+      title: 'Inner Thigh (Adductors)',
+      medicalRegion: 'Medial femoral region',
+      summary:
+        'Pulling or burning discomfort along the inner thigh toward the groin and inner knee most often arises from the adductor group and gracilis muscle.',
+      typicalCauses: [
+        'Sharp cutting and lateral movements in field or court sports',
+        'Long sitting with tightly pressed or crossed knees',
+        'Hip overload when gluteal stabilizers are fatigued',
+      ],
+    },
+    knie_vorn: {
+      title: 'Front Knee & Kneecap',
+      medicalRegion: 'Anterior knee & patellar region',
+      summary:
+        'Pain directly around the kneecap or inner front knee is very frequently referred from myofascial trigger points in the quadriceps and adductors.',
+      typicalCauses: [
+        'Stair climbing, downhill hiking, or loaded squats',
+        'Sitting for long periods with deeply bent knees',
+        'Running or cycling with high tension across the kneecap',
+      ],
+    },
+    kniekehle_hinten: {
+      title: 'Back of Knee (Popliteal Fossa)',
+      medicalRegion: 'Posterior knee region (popliteal)',
+      summary:
+        'Deep aching behind the knee during full extension, stair descent, or downhill walking usually involves the popliteus, medial hamstrings, and upper calf.',
+      typicalCauses: [
+        'Downhill running and frequent stair descent',
+        'Tight hamstrings and calves from prolonged sitting',
+        'Extended crouching or sudden twisting at the knee',
+      ],
+    },
+    fussruecken_zehen: {
+      title: 'Top of Foot & Toes',
+      medicalRegion: 'Dorsal foot & toe region',
+      summary:
+        'Aching across the top of the foot, front ankle, or middle toes frequently originates higher up in trigger points of the anterior lower leg muscles.',
+      typicalCauses: [
+        'Long driving or repetitive foot-lifting during running',
+        'Tightly laced or overly rigid footwear',
+        'Fatigue of the dorsiflexors after uphill walking or jogging',
       ],
     },
   },
@@ -1452,6 +1540,206 @@ export const ANATOMY_EN: AnatomyLocalePack = {
           'Hold the clear stretch across the entire sole for 40 seconds.',
         ],
         breathingTip: 'Exhale calmly while lightly stroking the taut arch with your free thumb.',
+      },
+    },
+    trp_frontalis: {
+      muscleName: 'Frontalis (Forehead Muscle)',
+      anatomyLocation: 'Thin facial sheet across the forehead from above the eyebrows up to the anterior hairline.',
+      palpationCue: 'Press flat fingertips two finger-widths above the center of the eyebrow to locate small, tender nodules against the frontal bone.',
+      referredPainDescription: 'Produces localized pressing headache directly over the eyebrow and sweeping upward across the forehead.',
+      symptoms: [
+        'Pressing forehead headache above one or both eyes',
+        'Heavy brow fatigue during screen work',
+        'Tightness when squinting or frowning',
+      ],
+      massageSteps: [
+        'Place two or three relaxed fingertips just above the eyebrow.',
+        'Apply gentle, steady pressure against the forehead bone and hold tender spots for 30 seconds.',
+        'Finish with slow upward strokes from the brow toward the hairline.',
+      ],
+      stretch: {
+        title: 'Gentle Forehead & Brow Release',
+        steps: [
+          'Rub both palms warm and rest them flat across your forehead.',
+          'Smooth the forehead skin gently upward and outward a few millimeters without pulling the eyes.',
+          'Close your eyes, unclench your jaw, and relax for 30 seconds.',
+        ],
+        breathingTip: 'Let the eyebrows grow heavy and smooth with each slow exhale.',
+      },
+    },
+    trp_digastricus: {
+      muscleName: 'Digastric (Posterior Belly)',
+      anatomyLocation: 'Runs through the upper lateral neck triangle directly beneath the angle of the jaw.',
+      palpationCue: 'Place a single fingertip very gently in the soft hollow just behind and below the bony jaw angle in front of the SCM.',
+      referredPainDescription: 'Classically refers pain into the upper SCM, behind the ear, into the side throat (lump sensation), and — from the anterior belly — into the lower front teeth.',
+      symptoms: [
+        'Aching right beneath the jaw angle when swallowing or yawning',
+        'Tightness or lump sensation in the front throat without infection',
+        'Referred ache into the lower incisors and beneath the chin',
+      ],
+      massageSteps: [
+        'Keep your head level and let your teeth separate slightly.',
+        'Use your index or middle fingertip with feather-light pressure just beneath the jaw angle (avoid any pulse or windpipe).',
+        'Hold gentle pressure on tender fibers for 30 seconds while swallowing calmly.',
+      ],
+      stretch: {
+        title: 'Gentle Submental & Anterior Neck Stretch',
+        steps: [
+          'Sit upright and place both hands lightly over the upper breastbone.',
+          'Keep lips softly closed, lift the chin slightly, and rotate minimally to the opposite side.',
+          'Hold the soft stretch beneath the chin and front neck for 30 seconds.',
+        ],
+        breathingTip: 'Breathe calmly through your nose without compressing the back of the neck.',
+      },
+    },
+    trp_teres_major: {
+      muscleName: 'Teres Major',
+      anatomyLocation: 'Thick muscular cord along the posterior armpit fold between the lower outer scapula and humerus.',
+      palpationCue: 'Lift your arm slightly and pinch the firm, round muscle belly along the back wall of the armpit just above the lower outer shoulder blade corner.',
+      referredPainDescription: 'Projects sharp pain onto the back of the shoulder cap (posterior deltoid), over the long head of the triceps, and occasionally down the back forearm.',
+      symptoms: [
+        'Sharp rear-shoulder pain when reaching overhead or steering',
+        'Pulling along the posterior armpit fold when putting on a jacket',
+        'Restricted overhead reach and arm elevation',
+      ],
+      massageSteps: [
+        'Lean slightly sideways against a wall with a massage ball positioned against the lower outer shoulder blade border.',
+        'Rest the arm relaxed forward and slightly elevated to expose the posterior axillary fold.',
+        'Hold steady, tolerable pressure on the tender knot for 45 seconds.',
+      ],
+      stretch: {
+        title: 'Overhead Axillary-Fold Stretch',
+        steps: [
+          'Kneel in front of a bench or chair back and rest both elbows on the edge.',
+          'Bring your palms together and gently lower your chest toward the floor.',
+          'Hold the long stretch along the back of the armpit for 40 seconds.',
+        ],
+        breathingTip: 'Breathe deeply into the side ribs and let the shoulders soften downward on each exhale.',
+      },
+    },
+    trp_brachialis: {
+      muscleName: 'Brachialis',
+      anatomyLocation: 'Deep elbow flexor beneath the biceps on the lower third of the front upper arm just above the elbow crease.',
+      palpationCue: 'Bend your elbow comfortably to 90°, nudge the biceps belly slightly aside, and press directly onto the humerus just above the elbow crease.',
+      referredPainDescription: 'Classic Travell & Simons pattern: primary pain is felt deep at the base of the thumb (CMC joint) along with aching in the front elbow crease.',
+      symptoms: [
+        'Deep resting ache at the base of the thumb without thumb injury',
+        'Pulling in the front elbow crease when carrying heavy bags',
+        'Tightness when fully straightening the elbow',
+      ],
+      massageSteps: [
+        'Rest your forearm loosely across your thigh so the biceps stays soft.',
+        'Use the opposite thumb two to three finger-widths above the elbow crease to slide under the outer edge of the biceps.',
+        'Hold steady pressure against the upper arm bone for 45 seconds.',
+      ],
+      stretch: {
+        title: 'Gentle Anterior Elbow Flexor Stretch',
+        steps: [
+          'Extend the affected arm downward and slightly back with the palm facing forward.',
+          'Rest your fingertips lightly on a table edge or wall and lean slightly forward.',
+          'Hold the soft stretch across the elbow crease for 35 seconds.',
+        ],
+        breathingTip: 'Avoid hyperextending the elbow; keep breathing smooth and steady.',
+      },
+    },
+    trp_gracilis: {
+      muscleName: 'Gracilis',
+      anatomyLocation: 'Long, slender superficial muscle along the innermost edge of the thigh from the pubic bone to just below the inner knee.',
+      palpationCue: 'Sit with the knee falling gently outward and palpate the exact midline of the inner thigh edge for a taut, burning tender band.',
+      referredPainDescription: 'Causes a hallmark hot, burning, or stinging ache running along the entire inner thigh down to the inner knee.',
+      symptoms: [
+        'Burning ache along the inner thigh even at rest',
+        'Tenderness just below the inner side of the knee joint',
+        'Discomfort when pressing or crossing the knees together',
+      ],
+      massageSteps: [
+        'Lie face down with the affected leg bent out to the side and rest the inner thigh on a soft foam roller.',
+        'Slowly locate the tender mid-thigh band (or gently compress it between thumb and fingers while seated).',
+        'Hold calmly for 45 seconds until the burning tightness eases.',
+      ],
+      stretch: {
+        title: 'Straight-Leg Inner Thigh Stretch',
+        steps: [
+          'Stand in a wide straddle with both feet pointing straight ahead.',
+          'Shift your weight slowly toward the opposite leg while keeping the affected knee straight.',
+          'Hold the smooth stretch from groin to inner knee for 45 seconds.',
+        ],
+        breathingTip: 'Keep the pelvis level and breathe deeply without bouncing.',
+      },
+    },
+    trp_semitendinosus: {
+      muscleName: 'Semitendinosus & Semimembranosus',
+      anatomyLocation: 'Inner hamstring group along the medial half of the back thigh from the sitting bone to the inner back of the knee.',
+      palpationCue: 'Midway between the buttock crease and back of the knee, palpate the inner half of the posterior thigh for firm longitudinal cords.',
+      referredPainDescription: 'Projects intense pain into the lower buttock crease (ischial tuberosity) and down the inner back thigh into the inner popliteal fossa and upper calf.',
+      symptoms: [
+        'Aching under the sitting bone on firm chairs',
+        'Pulling behind the inner knee when walking or bending forward',
+        'Restricted leg extension after prolonged sitting',
+      ],
+      massageSteps: [
+        'Sit on a firm chair and place a massage ball under the inner half of the back thigh.',
+        'Roll slowly between the sitting bone and just above the back of the knee.',
+        'Pause 50 seconds on the tenderest spot while slowly extending and bending the knee 3–4 times.',
+      ],
+      stretch: {
+        title: 'Medial Hamstring Stretch with Foot Turn-Out',
+        steps: [
+          'Place the heel of the affected leg on a low stool and turn the toes slightly outward.',
+          'Hinge gently forward from the hips while keeping your spine long and straight.',
+          'Hold the stretch along the inner back thigh for 45 seconds.',
+        ],
+        breathingTip: 'Relax the shoulders on each exhale and let the hip hinge deepen gently.',
+      },
+    },
+    trp_tibialis_posterior: {
+      muscleName: 'Tibialis Posterior',
+      anatomyLocation: 'Deepest posterior lower-leg muscle lying directly behind the shinbone beneath the soleus.',
+      palpationCue: 'Sit with the lower leg relaxed and palpate deeply from the inner-back mid-calf right behind the inner edge of the shinbone.',
+      referredPainDescription: 'Key driver of deep Achilles tendon pain and widespread aching across the entire sole of the foot and heel, especially on uneven ground.',
+      symptoms: [
+        'Sharp Achilles tendon pain during push-off while walking or running',
+        'Deep plantar foot and inner ankle aching after extended walking',
+        'Arch fatigue during hikes or distance running',
+      ],
+      massageSteps: [
+        'Seated, rest the affected ankle across the opposite knee so the calf stays completely relaxed.',
+        'Use both thumbs or a small ball to sink slowly behind the inner shinbone border into the deep calf.',
+        'Hold the tender deep band for 50 seconds while gently circling the foot.',
+      ],
+      stretch: {
+        title: 'Deep Calf & Arch Stretch',
+        steps: [
+          'Stand in a split stance facing a wall with the back heel firmly grounded.',
+          'Slightly bend the back knee and shift weight gently toward the outer foot edge without collapsing the arch.',
+          'Hold the deep stretch behind the inner shin and Achilles for 45 seconds.',
+        ],
+        breathingTip: 'Exhale smoothly while keeping the back heel heavy on the floor.',
+      },
+    },
+    trp_extensor_digitorum_longus: {
+      muscleName: 'Extensor Digitorum Longus',
+      anatomyLocation: 'Upper front-outer lower leg, directly lateral to the tibialis anterior below the fibular head.',
+      palpationCue: 'While seated, actively lift your toes upward: three to four finger-widths below the outer knee bone (between tibia and fibula) the muscle belly firms up.',
+      referredPainDescription: 'Sends characteristic pain across the top of the foot (dorsum) into the middle three toes (2nd–4th toes) and the front of the ankle.',
+      symptoms: [
+        'Pulling pain across the top of the foot and middle toes',
+        'Front ankle tightness during push-off or climbing stairs',
+        'Toe cramping or foot-catching when fatigued',
+      ],
+      massageSteps: [
+        'Sit on a chair with the foot flat on the floor.',
+        'Use your knuckles or a massage ball three finger-widths below the outer knee (just in front of the fibula) to locate the firm muscle strip.',
+        'Hold steady pressure for 45 seconds while slowly lifting and relaxing the toes.',
+      ],
+      stretch: {
+        title: 'Dorsal Foot & Toe Extensor Stretch',
+        steps: [
+          'Sit with the affected foot resting across your opposite thigh.',
+          'Use your hand to gently curl all toes and the forefoot downward toward the sole.',
+          'Hold the long stretch across the top of the foot and front shin for 40 seconds.',
+        ],
+        breathingTip: 'Exhale slowly and let the top of the foot soften completely.',
       },
     },
   },

@@ -1106,11 +1106,11 @@ export const TRIGGER_POINTS: TriggerPoint[] = [
 const BASE_PAIN_REGIONS: PainRegion[] = [
   {
     id: 'schlaefe_kopfschmerz',
-    title: 'Schläfe & Stirn',
-    medicalRegion: 'Regio temporalis & frontalis (Spannungskopfschmerz)',
+    title: 'Schläfe & Seitlicher Kopf',
+    medicalRegion: 'Regio temporalis (Spannungskopfschmerz)',
     preferredView: 'front',
     summary:
-      'Kopfschmerzen an Schläfe und Stirn entstehen sehr häufig nicht im Kopf selbst, sondern durch übertragene Triggerpunkte im Nacken und Kiefer.',
+      'Kopfschmerzen an der Schläfe und seitlich am Kopf entstehen sehr häufig durch übertragene Triggerpunkte im Schläfenmuskel, oberen Nacken und Kiefer.',
     typicalCauses: [
       'Lange Bildschirmarbeit mit vorgeschobenem Kopf',
       'Unbewusstes Zähnepressen bei Stress',
@@ -1118,25 +1118,25 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
     ],
     cameraFocusMale: {
       target: { x: 0, y: 1.54, z: 0.03 },
-      position: { x: 0.32, y: 1.6, z: 0.8 },
+      position: { x: 0.42, y: 1.58, z: 0.72 },
     },
     cameraFocusFemale: {
       target: { x: 0, y: 1.49, z: 0.03 },
-      position: { x: 0.32, y: 1.55, z: 0.78 },
+      position: { x: 0.4, y: 1.53, z: 0.7 },
     },
     painZones: [
       {
         centerMale: { x: 0.073, y: 1.571, z: 0.038 },
         centerFemale: { x: 0.073, y: 1.53, z: 0.044 },
         surfaceDir: { x: 0.95, y: 0.0, z: 0.31 },
-        radius: 0.068,
+        radius: 0.064,
         mirrorX: true,
       },
     ],
     triggerPointIds: [
+      'trp_temporalis',
       'trp_trapezius_upper',
       'trp_scm',
-      'trp_temporalis',
       'trp_masseter',
       'trp_suboccipitales',
       'trp_splenius_capitis',
@@ -1336,6 +1336,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
       'trp_supinator',
       'trp_extensor_carpi',
       'trp_brachioradialis',
+      'trp_brachialis',
       'trp_pronator_teres',
       'trp_flexor_carpi',
       'trp_triceps_brachii',
@@ -1374,6 +1375,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
     ],
     triggerPointIds: [
       'trp_adductor_pollicis',
+      'trp_brachialis',
       'trp_pronator_teres',
       'trp_supinator',
       'trp_flexor_carpi',
@@ -1424,30 +1426,37 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
   },
   {
     id: 'bauch_leiste',
-    title: 'Unterbauch & Leistenregion',
+    title: 'Bauch & Leistenregion',
     medicalRegion: 'Regio abdominalis & inguinalis',
     preferredView: 'front',
     summary:
-      'Tiefe Leisten- oder Unterbauchbeschwerden stehen häufig im Zusammenhang mit dem Hüftbeuger (M. iliopsoas) und der geraden Bauchmuskulatur.',
+      'Tiefe Bauch- oder Leistenbeschwerden stehen häufig im Zusammenhang mit dem Hüftbeuger (M. iliopsoas), den Bauchmuskeln und den oberen Adduktoren.',
     typicalCauses: [
       'Verkürzter Hüftbeuger durch viel Sitzen',
       'Intensive Lauf- oder Fußballbelastung',
       'Überlastung bei Rumpfbeugen',
     ],
     cameraFocusMale: {
-      target: { x: 0, y: 0.99, z: 0.05 },
-      position: { x: 0.22, y: 1.05, z: 0.98 },
+      target: { x: 0, y: 0.96, z: 0.05 },
+      position: { x: 0.22, y: 1.03, z: 0.98 },
     },
     cameraFocusFemale: {
-      target: { x: 0, y: 0.98, z: 0.05 },
-      position: { x: 0.22, y: 1.04, z: 0.95 },
+      target: { x: 0, y: 0.95, z: 0.05 },
+      position: { x: 0.22, y: 1.01, z: 0.95 },
     },
     painZones: [
       {
-        centerMale: { x: 0, y: 0.991, z: 0.12 },
+        centerMale: { x: 0, y: 0.995, z: 0.12 },
         centerFemale: { x: 0, y: 0.981, z: 0.112 },
         surfaceDir: { x: 0, y: 0, z: 1 },
         radius: 0.105,
+        mirrorX: false,
+      },
+      {
+        centerMale: { x: 0, y: 0.905, z: 0.11 },
+        centerFemale: { x: 0, y: 0.878, z: 0.092 },
+        surfaceDir: { x: 0, y: -0.18, z: 0.98 },
+        radius: 0.095,
         mirrorX: false,
       },
     ],
@@ -1563,6 +1572,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
     ],
     triggerPointIds: [
       'trp_biceps_femoris',
+      'trp_semitendinosus',
       'trp_popliteus',
       'trp_gluteus_minimus',
       'trp_piriformis',
@@ -1570,39 +1580,38 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
   },
   {
     id: 'knie_schienbein',
-    title: 'Knie & Vorderes Schienbein',
-    medicalRegion: 'Regio genus & cruris anterior',
+    title: 'Vorderes Schienbein',
+    medicalRegion: 'Regio cruris anterior',
     preferredView: 'front',
     summary:
-      'Vordere Knie- und Schienbeinschmerzen lassen sich oft durch gezielte Lösung des Schenkelmuskels und des vorderen Schienbeinmuskels lindern.',
+      'Schienbeinschmerzen und Ziehen am vorderen Unterschenkel entstehen klassisch durch überlastete Fuß- und Zehenheber entlang der äußeren Schienbeinkante.',
     typicalCauses: [
       'Lauftraining auf Asphalt mit festem Schuhwerk',
       'Langes Stehen oder bergab Wandern',
-      'Überlastung beim Treppensteigen',
+      'Schneller Trainingsaufbau mit hoher Belastung der Fußheber',
     ],
     cameraFocusMale: {
-      target: { x: 0, y: 0.39, z: 0.02 },
-      position: { x: 0.28, y: 0.48, z: 1.05 },
+      target: { x: 0, y: 0.32, z: 0.02 },
+      position: { x: 0.26, y: 0.4, z: 0.98 },
     },
     cameraFocusFemale: {
-      target: { x: 0, y: 0.41, z: 0.03 },
-      position: { x: 0.28, y: 0.5, z: 1.02 },
+      target: { x: 0, y: 0.31, z: 0.02 },
+      position: { x: 0.26, y: 0.39, z: 0.95 },
     },
     painZones: [
       {
-        centerMale: { x: 0.168, y: 0.39, z: 0.002 },
-        centerFemale: { x: 0.138, y: 0.385, z: 0.008 },
-        surfaceDir: { x: 0.35, y: 0, z: 0.94 },
-        radius: 0.1,
+        centerMale: { x: 0.172, y: 0.315, z: -0.014 },
+        centerFemale: { x: 0.138, y: 0.305, z: -0.008 },
+        surfaceDir: { x: 0.18, y: -0.15, z: 0.97 },
+        radius: 0.092,
         mirrorX: true,
       },
     ],
     triggerPointIds: [
-      'trp_vastus_medialis',
-      'trp_vastus_lateralis',
-      'trp_rectus_femoris',
-      'trp_popliteus',
       'trp_tibialis_anterior',
+      'trp_extensor_digitorum_longus',
+      'trp_peroneus_longus',
+      'trp_rectus_femoris',
     ],
   },
   {
@@ -1611,7 +1620,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
     medicalRegion: 'Regio suralis & calcanea',
     preferredView: 'back',
     summary:
-      'Tiefe Triggerpunkte in Zwillingswaden- und Schollenmuskel sind eine häufige Ursache für Achillessehnen- und Fersenschmerzen.',
+      'Tiefe Triggerpunkte in Zwillingswaden-, Schollen- und hinterem Schienbeinmuskel sind eine häufige Ursache für Achillessehnen- und Fersenschmerzen.',
     typicalCauses: [
       'Lauf- oder Sprungbelastung ohne Dehnung',
       'Häufiges Tragen von Schuhen mit Absatz',
@@ -1637,6 +1646,7 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
     triggerPointIds: [
       'trp_gastrocnemius',
       'trp_soleus',
+      'trp_tibialis_posterior',
       'trp_peroneus_longus',
       'trp_abductor_hallucis',
       'trp_popliteus',
@@ -1644,15 +1654,42 @@ const BASE_PAIN_REGIONS: PainRegion[] = [
   },
 ];
 
-export const PAIN_REGIONS: PainRegion[] = [
-  BASE_PAIN_REGIONS[0],
-  EXTRA_PAIN_REGIONS[0], // Kiefer, Wange & Gesicht
-  EXTRA_PAIN_REGIONS[1], // Hinterkopf & Schädelbasis
-  ...BASE_PAIN_REGIONS.slice(1, 10),
-  EXTRA_PAIN_REGIONS[2], // Äußere Hüfte & IT-Band
-  ...BASE_PAIN_REGIONS.slice(10),
-  EXTRA_PAIN_REGIONS[3], // Außenknöchel, Ferse & Fußsohle
+const ALL_REGION_LOOKUP = new Map<string, PainRegion>(
+  [...BASE_PAIN_REGIONS, ...EXTRA_PAIN_REGIONS].map((r) => [r.id, r]),
+);
+
+const REGION_ORDER: string[] = [
+  'stirn_vorderkopf',
+  'schlaefe_kopfschmerz',
+  'kiefer_gesicht',
+  'hinterkopf_schaedelbasis',
+  'hals_vorn_seite',
+  'nacken_hws',
+  'schulter_vorn',
+  'schulter_hinten_oberarm',
+  'schulterblatt_ruecken',
+  'mittlerer_ruecken_bws',
+  'brust_rippen',
+  'ellenbogen_unterarm',
+  'handgelenk_hand',
+  'lendenwirbel_kreuz',
+  'bauch_leiste',
+  'gesaess_ischias',
+  'huefte_itband',
+  'oberschenkel_vorn',
+  'oberschenkel_innen',
+  'oberschenkel_hinten',
+  'knie_vorn',
+  'kniekehle_hinten',
+  'knie_schienbein',
+  'wade_achillessehne',
+  'knoechel_fusssohle',
+  'fussruecken_zehen',
 ];
+
+export const PAIN_REGIONS: PainRegion[] = REGION_ORDER.map((id) =>
+  ALL_REGION_LOOKUP.get(id),
+).filter((r): r is PainRegion => Boolean(r));
 
 export function getTriggerPointsForRegion(regionId: string): TriggerPoint[] {
   const region = PAIN_REGIONS.find((r) => r.id === regionId);

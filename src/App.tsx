@@ -4,6 +4,8 @@ import {
   ClipboardList,
   Compass,
   Download,
+  Eye,
+  EyeOff,
   Globe,
   Loader2,
   RotateCcw,
@@ -25,7 +27,6 @@ import {
   TRIGGER_POINTS,
   getTriggerPointsForRegion,
   type BodyGender,
-  type BodySurfaceMode,
   type CameraPreset,
 } from './data/triggerPoints';
 import { LocaleProvider, useLocale } from './i18n/LocaleContext';
@@ -52,7 +53,7 @@ function AppContent() {
   const pwa = usePWAInstall();
   const [showInstallGuide, setShowInstallGuide] = useState(false);
   const [gender, setGender] = useState<BodyGender>(() => loadPreferredGender());
-  const [surfaceMode, setSurfaceMode] = useState<BodySurfaceMode>('holo');
+  const [showAllPoints, setShowAllPoints] = useState(false);
   const [selectedRegionId, setSelectedRegionId] = useState<string | null>(null);
   const [selectedPointId, setSelectedPointId] = useState<string | null>(null);
   const [selectedSide, setSelectedSide] = useState<'left' | 'right'>('left');
@@ -265,7 +266,6 @@ function AppContent() {
 
   const sharedSidePanelProps = {
     activeTab,
-    surfaceMode,
     selectedRegionId,
     selectedPointId,
     selectedSide,
@@ -273,7 +273,6 @@ function AppContent() {
     painLogs,
     externalLogTrigger: logTrigger,
     onChangeTab: setActiveTab,
-    onChangeSurfaceMode: setSurfaceMode,
     onSelectRegion: handleSelectRegion,
     onSelectPoint: handleSelectPoint,
     onToggleBookmark: handleToggleBookmark,
@@ -460,7 +459,7 @@ function AppContent() {
         <div className="relative flex min-h-0 w-full flex-1 flex-col">
           <AnatomyViewport
             gender={gender}
-            surfaceMode={surfaceMode}
+            showAllPoints={showAllPoints}
             selectedRegionId={selectedRegionId}
             selectedPointId={selectedPointId}
             cameraPresetRequest={cameraPresetRequest}
@@ -488,25 +487,24 @@ function AppContent() {
           {mobileSheetDetent !== 'full' && (
             <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex justify-center lg:hidden">
               <div className="ark-panel ark-brackets ark-led-top pointer-events-auto flex max-w-full items-center gap-1.5 overflow-x-auto rounded-2xl p-1.5">
-                {(
-                  [
-                    { id: 'holo', label: ui.viewport.holo },
-                    { id: 'skin', label: ui.viewport.skin },
-                  ] as const
-                ).map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => setSurfaceMode(opt.id)}
-                    className={`min-h-[40px] rounded-xl px-3.5 text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
-                      surfaceMode === opt.id
-                        ? 'ark-glow-orange border border-[#FF7A1A]/75 bg-[#251813] font-semibold text-[#FFF4EA]'
-                        : 'border border-transparent text-[#C2D8EE] active:bg-[#38E8FF]/15'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
+                <button
+                  type="button"
+                  aria-pressed={showAllPoints}
+                  title={ui.viewport.allPointsTitle}
+                  onClick={() => setShowAllPoints((v) => !v)}
+                  className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
+                    showAllPoints
+                      ? 'ark-glow-orange border-[#FF7A1A]/75 bg-[#251813] font-semibold text-[#FFF4EA]'
+                      : 'border-[#38E8FF]/25 bg-[#050A14] text-[#C2D8EE] active:bg-[#38E8FF]/15'
+                  }`}
+                >
+                  {showAllPoints ? (
+                    <Eye className="h-3.5 w-3.5 text-[#FF943D]" />
+                  ) : (
+                    <EyeOff className="h-3.5 w-3.5 text-[#38E8FF]" />
+                  )}
+                  {ui.viewport.allPoints}
+                </button>
 
                 <div className="mx-0.5 h-5 w-px shrink-0 bg-[#38E8FF]/25" />
 
@@ -539,9 +537,9 @@ function AppContent() {
           {/* Desktop Collapsible Bottom Studio Dock */}
           <ViewportDock
             gender={gender}
-            surfaceMode={surfaceMode}
+            showAllPoints={showAllPoints}
             onChangeGender={handleChangeGender}
-            onChangeSurfaceMode={setSurfaceMode}
+            onToggleShowAllPoints={() => setShowAllPoints((v) => !v)}
             onSelectCameraPreset={handleSelectCameraPreset}
           />
         </div>

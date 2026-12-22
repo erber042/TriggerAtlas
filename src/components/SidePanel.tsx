@@ -8,11 +8,7 @@ import {
   Plus,
   X,
 } from 'lucide-react';
-import {
-  PAIN_REGIONS,
-  TRIGGER_POINTS,
-  type BodySurfaceMode,
-} from '../data/triggerPoints';
+import { PAIN_REGIONS, TRIGGER_POINTS } from '../data/triggerPoints';
 import { useLocale } from '../i18n/LocaleContext';
 import {
   localizeRegion,
@@ -26,7 +22,6 @@ export type ActiveTab = 'atlas' | 'search' | 'bookmarks' | 'journal';
 
 interface SidePanelProps {
   activeTab: ActiveTab;
-  surfaceMode: BodySurfaceMode;
   selectedRegionId: string | null;
   selectedPointId: string | null;
   selectedSide: 'left' | 'right';
@@ -35,7 +30,6 @@ interface SidePanelProps {
   externalLogTrigger: number;
   embedded?: boolean;
   onChangeTab: (tab: ActiveTab) => void;
-  onChangeSurfaceMode: (mode: BodySurfaceMode) => void;
   onSelectRegion: (regionId: string | null) => void;
   onSelectPoint: (pointId: string | null, side?: 'left' | 'right') => void;
   onToggleBookmark: (pointId: string, note?: string) => void;
@@ -46,7 +40,6 @@ interface SidePanelProps {
 
 export function SidePanel({
   activeTab,
-  surfaceMode,
   selectedRegionId,
   selectedPointId,
   selectedSide,
@@ -55,7 +48,6 @@ export function SidePanel({
   externalLogTrigger,
   embedded = false,
   onChangeTab,
-  onChangeSurfaceMode,
   onSelectRegion,
   onSelectPoint,
   onToggleBookmark,
@@ -253,22 +245,6 @@ export function SidePanel({
                     </span>
                   </div>
                 </div>
-
-                {/* Quick Holo Mode Reveal Helper */}
-                {surfaceMode === 'skin' && (
-                  <div className="ark-card flex items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-xs">
-                    <span className="text-[#D5E6F7]">
-                      {ui.panel.holoCheckPrompt}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onChangeSurfaceMode('holo')}
-                      className="font-semibold text-[#38E8FF] transition-colors hover:text-[#8DF2FF] whitespace-nowrap shrink-0"
-                    >
-                      {ui.panel.holoModeBtn}
-                    </button>
-                  </div>
-                )}
 
                 {/* Palpation Guide — Finding the Point on Your Own Body */}
                 <div className="ark-card ark-brackets ark-led-top rounded-xl border-[#38E8FF]/40 p-4">

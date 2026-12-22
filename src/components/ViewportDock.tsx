@@ -1,25 +1,21 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
-import type {
-  BodyGender,
-  BodySurfaceMode,
-  CameraPreset,
-} from '../data/triggerPoints';
+import { ChevronDown, ChevronUp, Eye, EyeOff, RotateCcw } from 'lucide-react';
+import type { BodyGender, CameraPreset } from '../data/triggerPoints';
 import { useLocale } from '../i18n/LocaleContext';
 
 interface ViewportDockProps {
   gender: BodyGender;
-  surfaceMode: BodySurfaceMode;
+  showAllPoints: boolean;
   onChangeGender: (gender: BodyGender) => void;
-  onChangeSurfaceMode: (mode: BodySurfaceMode) => void;
+  onToggleShowAllPoints: () => void;
   onSelectCameraPreset: (preset: CameraPreset) => void;
 }
 
 export function ViewportDock({
   gender,
-  surfaceMode,
+  showAllPoints,
   onChangeGender,
-  onChangeSurfaceMode,
+  onToggleShowAllPoints,
   onSelectCameraPreset,
 }: ViewportDockProps) {
   const { ui } = useLocale();
@@ -76,28 +72,25 @@ export function ViewportDock({
 
           <div className="hidden h-6 w-px bg-[#38E8FF]/20 sm:block" />
 
-          {/* Surface Appearance Switch: The Ark Holo Mode (Default) vs Realistic Skin */}
-          <div className="flex items-center gap-1 rounded-lg border border-[#38E8FF]/20 bg-[#050A14] p-1">
-            {(
-              [
-                { id: 'holo', label: ui.viewport.holo },
-                { id: 'skin', label: ui.viewport.skin },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => onChangeSurfaceMode(opt.id)}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
-                  surfaceMode === opt.id
-                    ? 'border border-[#FF7A1A]/75 bg-[#251813] text-[#FFF4EA] shadow-[0_0_12px_rgba(255,122,26,0.28)]'
-                    : 'border border-transparent text-[#A9C2DB] hover:text-[#F0F7FF]'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
+          {/* Trigger Points Visibility Toggle */}
+          <button
+            type="button"
+            aria-pressed={showAllPoints}
+            title={ui.viewport.allPointsTitle}
+            onClick={onToggleShowAllPoints}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
+              showAllPoints
+                ? 'border-[#FF7A1A]/75 bg-[#251813] text-[#FFF4EA] shadow-[0_0_12px_rgba(255,122,26,0.28)]'
+                : 'border-[#38E8FF]/25 bg-[#050A14] text-[#C2D8EE] hover:border-[#38E8FF]/60 hover:text-[#F0F7FF]'
+            }`}
+          >
+            {showAllPoints ? (
+              <Eye className="h-3.5 w-3.5 text-[#FF943D]" />
+            ) : (
+              <EyeOff className="h-3.5 w-3.5 text-[#38E8FF]" />
+            )}
+            {ui.viewport.allPoints}
+          </button>
 
           <div className="hidden h-6 w-px bg-[#38E8FF]/20 md:block" />
 

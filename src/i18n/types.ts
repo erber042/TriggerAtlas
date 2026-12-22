@@ -1,4 +1,4 @@
-export type Locale = 'de' | 'en' | 'ko' | 'ru';
+export type Locale = 'de' | 'en' | 'ko' | 'ru' | 'cs';
 
 export interface LocaleOption {
   code: Locale;
@@ -12,6 +12,7 @@ export const LOCALE_OPTIONS: LocaleOption[] = [
   { code: 'en', shortLabel: 'EN', nativeLabel: 'English', dateLocale: 'en-US' },
   { code: 'ko', shortLabel: 'KO', nativeLabel: '한국어', dateLocale: 'ko-KR' },
   { code: 'ru', shortLabel: 'RU', nativeLabel: 'Русский', dateLocale: 'ru-RU' },
+  { code: 'cs', shortLabel: 'CS', nativeLabel: 'Čeština', dateLocale: 'cs-CZ' },
 ];
 
 export interface RegionTranslation {

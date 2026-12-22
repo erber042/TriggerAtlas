@@ -1,7 +1,7 @@
 import type { PainRegion, TriggerPoint } from './triggerPoints';
 
 /**
- * 26 clinically grounded Travell & Simons trigger points (TrP 25 – TrP 50),
+ * 34 clinically grounded Travell & Simons trigger points (TrP 25 – TrP 58),
  * raycast-calibrated to both Dan Ulrich male (0..1.690m) and female (0..1.639m) GLBs.
  */
 export const EXTRA_TRIGGER_POINTS: TriggerPoint[] = [
@@ -1098,10 +1098,354 @@ export const EXTRA_TRIGGER_POINTS: TriggerPoint[] = [
     posFemale: { x: 0.107, y: 0.038, z: 0.018 },
     surfaceDir: { x: -0.9, y: 0.2, z: 0.38 },
   },
+  {
+    id: 'trp_frontalis',
+    code: 'TrP 51',
+    muscleGerman: 'Stirnmuskel',
+    muscleLatin: 'M. occipitofrontalis (Venter frontalis)',
+    regionIds: ['stirn_vorderkopf', 'schlaefe_kopfschmerz'],
+    bilateral: true,
+    glbMuscleMeshes: ['head_muscles'],
+    anatomyLocation:
+      'Flacher mimischer Muskel an der Stirn oberhalb der Augenbrauen bis zum vorderen Haaransatz.',
+    palpationCue:
+      'Zwei Fingerbreit oberhalb der Augenbrauenmitte flach auf die Stirn drücken und nach kleinen, empfindlichen Verhärtungen tasten (beim Stirnrunzeln spannt der Muskel an).',
+    referredPainDescription:
+      'Erzeugt lokal ausstrahlenden, drückenden Kopfschmerz direkt über der Augenbraue und quer über die gesamte Stirn nach oben.',
+    symptoms: [
+      'Drückender Stirnkopfschmerz über einem oder beiden Augen',
+      'Schweregefühl über den Augenbrauen bei Bildschirmarbeit',
+      'Spannung beim Zusammenkneifen der Augen oder Stirnrunzeln',
+    ],
+    tool: 'Daumen / Fingerknöchel',
+    pressureLevel: 'Sanft',
+    recommendedDurationSec: 30,
+    massageSteps: [
+      'Mit zwei bis drei entspannten Fingerkuppen oberhalb der Augenbraue ansetzen.',
+      'Sanften, ruhigen Druck gegen den Stirnknochen ausüben und empfindliche Punkte 30 Sekunden halten.',
+      'Anschließend langsam in geraden Zügen von der Augenbraue nach oben Richtung Haaransatz ausstreichen.',
+    ],
+    stretch: {
+      title: 'Sanfte Stirn- & Brauenentspannung',
+      targetMuscle: 'M. occipitofrontalis (Venter frontalis)',
+      durationSec: 30,
+      steps: [
+        'Beide Handflächen warm reiben und sanft flach auf die Stirn legen.',
+        'Die Stirnhaut behutsam wenige Millimeter nach oben-außen glätten, ohne die Augen zu ziehen.',
+        'Augen schließen, Kiefer lösen und 30 Sekunden entspannen.',
+      ],
+      breathingTip:
+        'Mit jeder Ausatmung die Augenbrauen bewusst schwer und glatt werden lassen.',
+    },
+    posMale: { x: 0.032, y: 1.612, z: 0.118 },
+    posFemale: { x: 0.032, y: 1.563, z: 0.114 },
+    surfaceDir: { x: 0.45, y: 0.22, z: 0.86 },
+  },
+  {
+    id: 'trp_digastricus',
+    code: 'TrP 52',
+    muscleGerman: 'Zweibäuchiger Kiefermuskel',
+    muscleLatin: 'M. digastricus (Venter posterior)',
+    regionIds: ['hals_vorn_seite', 'kiefer_gesicht'],
+    bilateral: true,
+    glbMuscleMeshes: ['neck_muscles'],
+    anatomyLocation:
+      'Verläuft im oberen seitlichen Halsdreieck unmittelbar unterhalb des Unterkieferwinkels hinter dem Kieferast.',
+    palpationCue:
+      'Direkt hinter und leicht unterhalb des knöchernen Unterkieferwinkels mit einer Fingerkuppe sehr behutsam in die weiche Grube vor dem Kopfwender tasten.',
+    referredPainDescription:
+      'Strahlt charakteristisch in den oberen Ansatz des Kopfwenders, hinter das Ohr, in den seitlichen Hals (Kloßgefühl) sowie beim vorderen Bauch in die unteren Schneidezähne.',
+    symptoms: [
+      'Ziehen direkt unter dem Kieferwinkel beim Schlucken oder Gähnen',
+      'Fremdkörper- oder Engegefühl im vorderen Hals ohne Infekt',
+      'Ausstrahlung in die unteren Schneidezähne und unter das Kinn',
+    ],
+    tool: 'Daumen / Fingerknöchel',
+    pressureLevel: 'Sanft',
+    recommendedDurationSec: 30,
+    massageSteps: [
+      'Kopf gerade halten und Zähne locker voneinander lösen.',
+      'Mit Zeige- oder Mittelfingerkuppe sehr sanft unterhalb des Kieferwinkels tasten (keinen Puls und nicht auf den Kehlkopf drücken!).',
+      'Auf druckempfindlichen Fasern 30 Sekunden federleichten Druck halten und ruhig schlucken.',
+    ],
+    stretch: {
+      title: 'Sanfte Mundboden- & Halsdehnung',
+      targetMuscle: 'M. digastricus & suprahyoidale Muskulatur',
+      durationSec: 30,
+      steps: [
+        'Aufrecht sitzen, beide Hände sanft auf das obere Brustbein legen.',
+        'Lippen locker schließen, Kinn langsam leicht anheben und den Kopf minimal zur Gegenseite drehen.',
+        'Zug unterhalb des Kinns und am vorderen Hals 30 Sekunden halten.',
+      ],
+      breathingTip:
+        'Ruhig durch die Nase atmen und den Nacken hinten nicht stauchen.',
+    },
+    posMale: { x: 0.049, y: 1.481, z: 0.051 },
+    posFemale: { x: 0.046, y: 1.437, z: 0.048 },
+    surfaceDir: { x: 0.78, y: -0.52, z: 0.35 },
+  },
+  {
+    id: 'trp_teres_major',
+    code: 'TrP 53',
+    muscleGerman: 'Großer Rundmuskel',
+    muscleLatin: 'M. teres major',
+    regionIds: ['schulter_hinten_oberarm', 'schulterblatt_ruecken'],
+    bilateral: true,
+    glbMuscleMeshes: ['teres_major', 'shoulder_muscles'],
+    anatomyLocation:
+      'Kräftiger Muskelwulst an der hinteren Achselfalte zwischen unterem äußerem Schulterblattrand und Oberarmknochen.',
+    palpationCue:
+      'Arm leicht abspreizen und den dicken, runden Muskelstrang an der hinteren Achselwand direkt über dem unteren äußeren Schulterblattwinkel fassen.',
+    referredPainDescription:
+      'Projiziert scharfen Schmerz an die hintere Schulterkappe (hinterer Deltamuskel), über den langen Trizepskopf sowie gelegentlich bis zum hinteren Unterarm.',
+    symptoms: [
+      'Stechender Schmerz an der hinteren Schulter beim Überkopf-Greifen oder Autofahren',
+      'Ziehen an der hinteren Achselfalte beim Anziehen von Jacken',
+      'Bewegungseinschränkung beim Hochstrecken des Arms',
+    ],
+    tool: 'Massageball',
+    pressureLevel: 'Moderat',
+    recommendedDurationSec: 45,
+    massageSteps: [
+      'In leichter Seitenlage oder schräg an einer Wand stehen und den Massageball unter den äußeren unteren Schulterblattrand legen.',
+      'Arm entspannt nach vorne-oben lagern, damit die hintere Achselfalte frei zugänglich ist.',
+      'Empfindlichen Knoten 45 Sekunden mit gut tolerierbarem Druck halten.',
+    ],
+    stretch: {
+      title: 'Überkopf-Achselfalten-Dehnung',
+      targetMuscle: 'M. teres major & M. latissimus dorsi',
+      durationSec: 40,
+      steps: [
+        'Vor einem Tisch oder einer Stuhllehne knien und beide Ellbogen darauf ablegen.',
+        'Handflächen zusammenführen und das Brustbein sanft Richtung Boden sinken lassen.',
+        'Langen Zug an der hinteren Achselfalte 40 Sekunden halten.',
+      ],
+      breathingTip:
+        'Tief in die seitlichen Rippen einatmen und die Schultern beim Ausatmen weich sinken lassen.',
+    },
+    posMale: { x: 0.165, y: 1.245, z: -0.107 },
+    posFemale: { x: 0.132, y: 1.207, z: -0.064 },
+    surfaceDir: { x: 0.68, y: -0.35, z: -0.64 },
+  },
+  {
+    id: 'trp_brachialis',
+    code: 'TrP 54',
+    muscleGerman: 'Armbeuger',
+    muscleLatin: 'M. brachialis',
+    regionIds: ['handgelenk_hand', 'ellenbogen_unterarm'],
+    bilateral: true,
+    glbMuscleMeshes: ['upper_arm_muscles'],
+    anatomyLocation:
+      'Tiefer Beugemuskel unterhalb des Bizeps im unteren Drittel der Oberarm-Vorderseite knapp über der Ellenbeuge.',
+    palpationCue:
+      'Ellenbogen locker 90° beugen, den Bizepsbauch etwas zur Seite schieben und knapp oberhalb der Ellenbeuge direkt auf dem Oberarmknochen tasten.',
+    referredPainDescription:
+      'Klassisches Travell-&-Simons-Muster: Hauptschmerz sitzt nicht am Oberarm, sondern tief im Daumengrundgelenk (Sattelgelenk) sowie in der vorderen Ellenbeuge.',
+    symptoms: [
+      'Dumpfer Ruheschmerz an der Daumenbasis ohne Daumenverletzung',
+      'Ziehen in der Ellenbeuge beim Tragen schwerer Einkaufstaschen',
+      'Spannungsgefühl beim vollständigen Durchstrecken des Ellenbogens',
+    ],
+    tool: 'Daumen / Fingerknöchel',
+    pressureLevel: 'Moderat',
+    recommendedDurationSec: 45,
+    massageSteps: [
+      'Unterarm entspannt auf dem Oberschenkel ablegen, damit der Bizeps weich bleibt.',
+      'Mit dem gegenüberliegenden Daumen zwei bis drei Fingerbreit oberhalb der Ellenbeuge seitlich unter den Bizeps tasten.',
+      'Empfindlichen Knoten gegen den Oberarmknochen 45 Sekunden ruhig halten.',
+    ],
+    stretch: {
+      title: 'Sanfte Armbeuger-Streckung',
+      targetMuscle: 'M. brachialis & M. biceps brachii',
+      durationSec: 35,
+      steps: [
+        'Betroffenen Arm gestreckt nach hinten-unten führen, Handfläche zeigt nach vorne.',
+        'Finger locker an einer Tischkante oder Wand abstützen und Oberkörper minimal nach vorne verlagern.',
+        'Sanfte Dehnung über die Ellenbeuge 35 Sekunden halten.',
+      ],
+      breathingTip:
+        'Ellenbogen nicht gewaltsam überstrecken, ruhig und gleichmäßig weiteratmen.',
+    },
+    posMale: { x: 0.295, y: 1.115, z: 0.02 },
+    posFemale: { x: 0.245, y: 1.081, z: -0.025 },
+    surfaceDir: { x: 0.22, y: 0.05, z: 0.97 },
+  },
+  {
+    id: 'trp_gracilis',
+    code: 'TrP 55',
+    muscleGerman: 'Schlanker Schenkelmuskel',
+    muscleLatin: 'M. gracilis',
+    regionIds: ['oberschenkel_innen', 'knie_vorn'],
+    bilateral: true,
+    glbMuscleMeshes: ['adductors'],
+    anatomyLocation:
+      'Langer, schmaler Muskel an der oberflächlichen Innenseite des Oberschenkels vom Schambein bis unterhalb des Innenknies (Pes anserinus).',
+    palpationCue:
+      'Im Sitzen das Knie locker nach außen legen und genau mittig an der innersten Kante des Oberschenkels nach einem straffen, brennend empfindlichen Strang tasten.',
+    referredPainDescription:
+      'Verursacht einen charakteristischen heißen, brennenden oder stechenden Schmerz entlang der gesamten Oberschenkel-Innenseite bis an die Knie-Innenseite.',
+    symptoms: [
+      'Brennendes Ziehen an der Oberschenkel-Innenseite auch in Ruhe',
+      'Druckempfindlichkeit knapp unterhalb des inneren Kniegelenks',
+      'Unangenehmes Gefühl beim Übereinanderschlagen der Knie',
+    ],
+    tool: 'Faszienrolle',
+    pressureLevel: 'Sanft',
+    recommendedDurationSec: 45,
+    massageSteps: [
+      'In Bauchlage das betroffene Bein seitlich anwinkeln und die Oberschenkel-Innenseite auf eine weiche Faszienrolle legen.',
+      'Langsam in der Mitte der Innenseite nach empfindlichen Strängen suchen (oder im Sitzen sanft mit Daumen und Fingern greifen).',
+      'Punkt 45 Sekunden ruhig halten, bis das ziehende Brennen nachlässt.',
+    ],
+    stretch: {
+      title: 'Gestreckte Innenschenkel-Dehnung',
+      targetMuscle: 'M. gracilis & Mm. adductores',
+      durationSec: 45,
+      steps: [
+        'Breiten Grätschstand einnehmen, beide Fußspitzen zeigen nach vorne.',
+        'Gewicht langsam auf das gesunde Bein verlagern, während das betroffene Bein gestreckt bleibt.',
+        'Zug von der Leiste bis zum Innenknie 45 Sekunden halten.',
+      ],
+      breathingTip:
+        'Becken ruhig und tief atmen, nicht ruckartig nachfedern.',
+    },
+    posMale: { x: 0.031, y: 0.655, z: 0.015 },
+    posFemale: { x: 0.043, y: 0.635, z: 0.013 },
+    surfaceDir: { x: -0.9, y: -0.25, z: 0.36 },
+  },
+  {
+    id: 'trp_semitendinosus',
+    code: 'TrP 56',
+    muscleGerman: 'Halbsehnen- & Plattsehnenmuskel',
+    muscleLatin: 'M. semitendinosus & M. semimembranosus',
+    regionIds: ['oberschenkel_hinten', 'kniekehle_hinten'],
+    bilateral: true,
+    glbMuscleMeshes: ['hamstrings'],
+    anatomyLocation:
+      'Innere Gruppe der Oberschenkelrückseite zwischen Sitzbeinhöcker und innerer Kniekehle.',
+    palpationCue:
+      'Auf halber Strecke zwischen Gesäßfalte und Kniekehle auf der inneren Hälfte der Oberschenkel-Rückseite nach festen Längssträngen tasten.',
+    referredPainDescription:
+      'Projiziert intensiven Schmerz direkt in die untere Gesäßfalte (Sitzbein) sowie entlang der inneren Oberschenkelrückseite hinab in die innere Kniekehle und obere Wade.',
+    symptoms: [
+      'Schmerz an der unteren Gesäßfalte beim Sitzen auf harten Stühlen',
+      'Ziehen in der inneren Kniekehle beim Gehen oder Vorbeugen',
+      'Eingeschränkte Beinstreckung nach langem Sitzen',
+    ],
+    tool: 'Massageball',
+    pressureLevel: 'Kräftig',
+    recommendedDurationSec: 50,
+    massageSteps: [
+      'Auf einen festen Stuhl setzen und den Massageball unter die innere Hälfte der Oberschenkel-Rückseite legen.',
+      'Langsam zwischen Sitzbeinhöcker und oberer Kniekehle rollen.',
+      'Am empfindlichsten Punkt 50 Sekunden pausieren und das Knie dabei langsam 3–4 Mal strecken und beugen.',
+    ],
+    stretch: {
+      title: 'Innere Hamstring-Dehnung mit Fußdrehung',
+      targetMuscle: 'M. semitendinosus & M. semimembranosus',
+      durationSec: 45,
+      steps: [
+        'Ferse des betroffenen Beins auf einen niedrigen Hocker stellen und Fußspitze leicht nach außen drehen.',
+        'Mit langem, geradem Rücken aus der Hüfte sanft nach vorne neigen.',
+        'Zug an der inneren Oberschenkelrückseite 45 Sekunden halten.',
+      ],
+      breathingTip:
+        'Beim Ausatmen die Schultern entspannen und die Hüfte minimal tiefer kippen.',
+    },
+    posMale: { x: 0.093, y: 0.625, z: -0.082 },
+    posFemale: { x: 0.093, y: 0.606, z: -0.081 },
+    surfaceDir: { x: -0.2, y: -0.08, z: -0.98 },
+  },
+  {
+    id: 'trp_tibialis_posterior',
+    code: 'TrP 57',
+    muscleGerman: 'Hinterer Schienbeinmuskel',
+    muscleLatin: 'M. tibialis posterior',
+    regionIds: ['wade_achillessehne', 'knoechel_fusssohle'],
+    bilateral: true,
+    glbMuscleMeshes: ['calf'],
+    anatomyLocation:
+      'Tiefster Muskel der Unterschenkel-Rückseite direkt hinter dem Schienbein und unterhalb des Schollenmuskels.',
+    palpationCue:
+      'Im Sitzen den Unterschenkel locker ablegen und in der Mitte des Unterschenkels von hinten-innen hinter der inneren Schienbeinkante tief in Richtung Wadenmitte tasten.',
+    referredPainDescription:
+      'Zentraler Auslöser für tiefen Achillessehnenschmerz und großflächigen Schmerz unter der gesamten Fußsohle und Ferse beim Laufen auf unebenem Boden.',
+    symptoms: [
+      'Stechender Schmerz an der Achillessehne beim Abrollen des Fußes',
+      'Tiefer Fußsohlen- und Innenknöchelschmerz nach längerem Gehen',
+      'Ermüdung des Fußgewölbes bei Lauf- oder Wandertouren',
+    ],
+    tool: 'Massageball',
+    pressureLevel: 'Moderat',
+    recommendedDurationSec: 50,
+    massageSteps: [
+      'Im Sitzen den betroffenen Fuß über das andere Knie legen, damit die Wadenmuskulatur weich bleibt.',
+      'Mit beiden Daumen oder einem kleinen Ball behutsam hinter der inneren Schienbeinkante in die tiefe Wade einsinken.',
+      'Den druckempfindlichen tiefen Strang 50 Sekunden ruhig halten und den Fuß sanft kreisen.',
+    ],
+    stretch: {
+      title: 'Tiefe Waden- & Gewölbedehnung',
+      targetMuscle: 'M. tibialis posterior & M. soleus',
+      durationSec: 45,
+      steps: [
+        'In Ausfallschritt vor eine Wand stellen, hintere Ferse bleibt fest am Boden.',
+        'Hinteres Knie leicht beugen und das Gewicht minimal zur Fußaußenkante führen, ohne das Gewölbe einzuknicken.',
+        'Tiefen Zug hinter dem inneren Schienbein und der Achillessehne 45 Sekunden halten.',
+      ],
+      breathingTip:
+        'Ruhig ausatmen und die Ferse schwer auf der Unterlage halten.',
+    },
+    posMale: { x: 0.132, y: 0.275, z: -0.118 },
+    posFemale: { x: 0.134, y: 0.267, z: -0.109 },
+    surfaceDir: { x: -0.35, y: -0.14, z: -0.92 },
+  },
+  {
+    id: 'trp_extensor_digitorum_longus',
+    code: 'TrP 58',
+    muscleGerman: 'Langer Zehenstrecker',
+    muscleLatin: 'M. extensor digitorum longus',
+    regionIds: ['fussruecken_zehen', 'knie_schienbein'],
+    bilateral: true,
+    glbMuscleMeshes: ['shin_muscles'],
+    anatomyLocation:
+      'Oberer vorderer-äußerer Unterschenkel, direkt seitlich neben dem vorderen Schienbeinmuskel unterhalb des Wadenbeinköpfchens.',
+    palpationCue:
+      'Im Sitzen die Zehen aktiv nach oben ziehen: Drei bis vier Fingerbreit unterhalb des äußeren Knieknochens (zwischen Schienbein und Wadenbein) springt der Muskelbauch fühlbar an.',
+    referredPainDescription:
+      'Sendet charakteristischen Schmerz über den gesamten Fußrücken (Spann) bis in die mittleren drei Zehen (2. bis 4. Zeh) sowie an die Vorderseite des Sprunggelenks.',
+    symptoms: [
+      'Ziehender Schmerz auf dem Fußrücken und in den mittleren Zehen',
+      'Druckgefühl vorne am Sprunggelenk beim Abrollen oder Treppensteigen',
+      'Neigung zu Zehenkrämpfen oder Stolpern bei müden Füßen',
+    ],
+    tool: 'Massageball',
+    pressureLevel: 'Moderat',
+    recommendedDurationSec: 45,
+    massageSteps: [
+      'Auf einem Stuhl sitzen und den Fuß flach aufstellen.',
+      'Mit dem Daumenknöchel oder Massageball drei Fingerbreit unterhalb des äußeren Knieknochens (vor dem Wadenbein) das feste Muskelbett aufsuchen.',
+      'Empfindlichen Punkt 45 Sekunden drücken und die Zehen dabei langsam anheben und entspannen.',
+    ],
+    stretch: {
+      title: 'Fußspann- & Zehenstrecker-Dehnung',
+      targetMuscle: 'M. extensor digitorum longus',
+      durationSec: 40,
+      steps: [
+        'Im Sitzen den betroffenen Fuß auf dem gegenüberliegenden Oberschenkel ablegen.',
+        'Mit der Hand alle Zehen und den Vorfuß sanft Richtung Fußsohle einrollen (Plantarflexion).',
+        'Langen Zug über Fußrücken und vorderen Unterschenkel 40 Sekunden halten.',
+      ],
+      breathingTip:
+        'Langsam ausatmen und den Fußspann weich loslassen.',
+    },
+    posMale: { x: 0.192, y: 0.36, z: -0.017 },
+    posFemale: { x: 0.152, y: 0.349, z: -0.008 },
+    surfaceDir: { x: 0.66, y: -0.02, z: 0.75 },
+  },
 ];
 
 /**
- * 4 additional anatomical pain regions (expanding the atlas from 14 to 18 regions).
+ * 12 additional anatomical pain regions (expanding the atlas from 14 base regions to 26 complete regions).
  */
 export const EXTRA_PAIN_REGIONS: PainRegion[] = [
   {
@@ -1133,7 +1477,12 @@ export const EXTRA_PAIN_REGIONS: PainRegion[] = [
         mirrorX: true,
       },
     ],
-    triggerPointIds: ['trp_masseter', 'trp_temporalis', 'trp_scm'],
+    triggerPointIds: [
+      'trp_masseter',
+      'trp_temporalis',
+      'trp_digastricus',
+      'trp_scm',
+    ],
   },
   {
     id: 'hinterkopf_schaedelbasis',
@@ -1239,8 +1588,320 @@ export const EXTRA_PAIN_REGIONS: PainRegion[] = [
     triggerPointIds: [
       'trp_peroneus_longus',
       'trp_abductor_hallucis',
+      'trp_tibialis_posterior',
       'trp_soleus',
       'trp_tibialis_anterior',
+    ],
+  },
+  {
+    id: 'stirn_vorderkopf',
+    title: 'Stirn, Augenbraue & Scheitel',
+    medicalRegion: 'Regio frontalis & parietalis',
+    preferredView: 'front',
+    summary:
+      'Drückende Stirn-, Augenbrauen- und Scheitelkopfschmerzen entstehen klassisch durch übertragene Triggerpunkte aus Stirnmuskel, Kopfwender und kurzer Nackenmuskulatur.',
+    typicalCauses: [
+      'Langes konzentriertes Schauen auf Bildschirme oder Smartphones',
+      'Verspannte Hals- und Nackenmuskulatur durch vorgeschobene Kopfhaltung',
+      'Unbewusstes Stirnrunzeln bei Stress oder Blendlicht',
+    ],
+    cameraFocusMale: {
+      target: { x: 0, y: 1.61, z: 0.05 },
+      position: { x: 0.14, y: 1.68, z: 0.78 },
+    },
+    cameraFocusFemale: {
+      target: { x: 0, y: 1.56, z: 0.05 },
+      position: { x: 0.14, y: 1.63, z: 0.76 },
+    },
+    painZones: [
+      {
+        centerMale: { x: 0, y: 1.604, z: 0.127 },
+        centerFemale: { x: 0, y: 1.555, z: 0.121 },
+        surfaceDir: { x: 0, y: 0.12, z: 0.99 },
+        radius: 0.072,
+        mirrorX: false,
+      },
+      {
+        centerMale: { x: 0, y: 1.685, z: 0.059 },
+        centerFemale: { x: 0, y: 1.632, z: 0.061 },
+        surfaceDir: { x: 0, y: 0.94, z: 0.34 },
+        radius: 0.076,
+        mirrorX: false,
+      },
+    ],
+    triggerPointIds: [
+      'trp_frontalis',
+      'trp_scm',
+      'trp_suboccipitales',
+      'trp_splenius_capitis',
+      'trp_trapezius_upper',
+      'trp_masseter',
+    ],
+  },
+  {
+    id: 'hals_vorn_seite',
+    title: 'Vorderer & Seitlicher Hals',
+    medicalRegion: 'Regio cervicalis anterior & lateralis',
+    preferredView: 'front',
+    summary:
+      'Spannungs- oder Engegefühle an der Vorder- und Seitenfläche des Halses stammen nach Travell & Simons häufig aus Kopfwender, Treppenmuskeln und Kieferbodenmuskulatur.',
+    typicalCauses: [
+      'Flache Stress- und Brustatmung mit Überlastung der Atemhilfsmuskeln',
+      'Langes Lesen oder Arbeiten mit nach vorne-unten geneigtem Kopf',
+      'Zähnepressen und verspannte Kaumuskulatur',
+    ],
+    cameraFocusMale: {
+      target: { x: 0, y: 1.44, z: 0.03 },
+      position: { x: 0.28, y: 1.49, z: 0.8 },
+    },
+    cameraFocusFemale: {
+      target: { x: 0, y: 1.4, z: 0.03 },
+      position: { x: 0.28, y: 1.45, z: 0.78 },
+    },
+    painZones: [
+      {
+        centerMale: { x: 0.041, y: 1.435, z: 0.045 },
+        centerFemale: { x: 0.038, y: 1.392, z: 0.038 },
+        surfaceDir: { x: 0.55, y: -0.05, z: 0.83 },
+        radius: 0.068,
+        mirrorX: true,
+      },
+    ],
+    triggerPointIds: [
+      'trp_scm',
+      'trp_digastricus',
+      'trp_scaleni',
+      'trp_trapezius_upper',
+    ],
+  },
+  {
+    id: 'schulter_hinten_oberarm',
+    title: 'Hintere Schulter & Oberarm-Rückseite',
+    medicalRegion: 'Regio deltoidea posterior & brachii posterior',
+    preferredView: 'back',
+    summary:
+      'Stechende oder tief ziehende Schmerzen an der Schulterrückseite und Oberarm-Rückseite entstehen oft durch den hinteren Deltamuskel, die Rundmuskeln und den Trizeps.',
+    typicalCauses: [
+      'Zug-, Wurf- oder Überkopfsportarten mit hoher Schulterbelastung',
+      'Langfristig vorgestreckte Armhaltung am Lenkrad oder Schreibtisch',
+      'Krafttraining mit hoher Druck- oder Zuglast ohne Ausgleichsdehnung',
+    ],
+    cameraFocusMale: {
+      target: { x: 0.14, y: 1.27, z: -0.07 },
+      position: { x: 0.62, y: 1.33, z: -0.92 },
+    },
+    cameraFocusFemale: {
+      target: { x: 0.12, y: 1.23, z: -0.06 },
+      position: { x: 0.58, y: 1.29, z: -0.88 },
+    },
+    painZones: [
+      {
+        centerMale: { x: 0.186, y: 1.325, z: -0.1 },
+        centerFemale: { x: 0.173, y: 1.285, z: -0.079 },
+        surfaceDir: { x: 0.42, y: 0.25, z: -0.87 },
+        radius: 0.088,
+        mirrorX: true,
+      },
+      {
+        centerMale: { x: 0.263, y: 1.205, z: -0.075 },
+        centerFemale: { x: 0.221, y: 1.168, z: -0.078 },
+        surfaceDir: { x: 0.45, y: 0.0, z: -0.89 },
+        radius: 0.085,
+        mirrorX: true,
+      },
+    ],
+    triggerPointIds: [
+      'trp_deltoid_posterior',
+      'trp_teres_major',
+      'trp_teres_minor',
+      'trp_triceps_brachii',
+      'trp_subscapularis',
+      'trp_infraspinatus',
+      'trp_latissimus_dorsi',
+    ],
+  },
+  {
+    id: 'mittlerer_ruecken_bws',
+    title: 'Mittlerer Rücken & Brustwirbelsäule',
+    medicalRegion: 'Regio thoracica & infrascapularis (BWS)',
+    preferredView: 'back',
+    summary:
+      'Dumpfe, nagende Schmerzen im mittleren Rücken und über den unteren hinteren Rippenbögen werden häufig durch Sägemuskeln, unteren Kapuzenmuskel und Rückenstrecker ausgelöst.',
+    typicalCauses: [
+      'Langes Sitzen in gekrümmter Rundrücken-Haltung',
+      'Dreh- und Hebebewegungen mit einseitiger Rumpfbelastung',
+      'Stark eingeschränkte Brustkorb-Beweglichkeit und flache Atmung',
+    ],
+    cameraFocusMale: {
+      target: { x: 0, y: 1.15, z: -0.07 },
+      position: { x: 0.24, y: 1.22, z: -0.98 },
+    },
+    cameraFocusFemale: {
+      target: { x: 0, y: 1.12, z: -0.05 },
+      position: { x: 0.24, y: 1.18, z: -0.94 },
+    },
+    painZones: [
+      {
+        centerMale: { x: 0, y: 1.145, z: -0.085 },
+        centerFemale: { x: 0, y: 1.11, z: -0.057 },
+        surfaceDir: { x: 0, y: -0.16, z: -0.99 },
+        radius: 0.105,
+        mirrorX: false,
+      },
+    ],
+    triggerPointIds: [
+      'trp_serratus_post_inf',
+      'trp_trapezius_lower',
+      'trp_latissimus_dorsi',
+      'trp_erector_spinae',
+      'trp_serratus_anterior',
+      'trp_rhomboideus',
+    ],
+  },
+  {
+    id: 'oberschenkel_innen',
+    title: 'Oberschenkel-Innenseite (Adduktoren)',
+    medicalRegion: 'Regio femoris medialis',
+    preferredView: 'front',
+    summary:
+      'Ziehende oder brennende Beschwerden an der Innenseite des Oberschenkels bis zur Leiste und Knie-Innenseite stammen meist aus der Adduktorengruppe und dem M. gracilis.',
+    typicalCauses: [
+      'Schnelle Richtungswechsel beim Sport (Fußball, Tennis, Laufen)',
+      'Langes Sitzen mit eng zusammengepressten oder überschlagenen Beinen',
+      'Fehlbelastung der Hüfte bei schwacher Gesäßmuskulatur',
+    ],
+    cameraFocusMale: {
+      target: { x: 0, y: 0.68, z: 0.03 },
+      position: { x: 0.2, y: 0.74, z: 1.06 },
+    },
+    cameraFocusFemale: {
+      target: { x: 0, y: 0.66, z: 0.03 },
+      position: { x: 0.2, y: 0.72, z: 1.02 },
+    },
+    painZones: [
+      {
+        centerMale: { x: 0.032, y: 0.675, z: 0.031 },
+        centerFemale: { x: 0.045, y: 0.655, z: 0.027 },
+        surfaceDir: { x: -0.82, y: -0.22, z: 0.53 },
+        radius: 0.1,
+        mirrorX: true,
+      },
+    ],
+    triggerPointIds: [
+      'trp_adductor_magnus',
+      'trp_gracilis',
+      'trp_vastus_medialis',
+      'trp_iliopsoas',
+    ],
+  },
+  {
+    id: 'knie_vorn',
+    title: 'Vorderes Knie & Kniescheibe',
+    medicalRegion: 'Regio genus anterior & patellaris',
+    preferredView: 'front',
+    summary:
+      'Schmerzen direkt rund um die Kniescheibe oder an der Knie-Innenseite werden nach Travell & Simons sehr häufig von Triggerpunkten im vorderen Oberschenkel (Quadrizeps) übertragen.',
+    typicalCauses: [
+      'Treppensteigen, Bergabgehen oder tiefe Kniebeugen unter Last',
+      'Langes Sitzen mit stark angewinkelten Knien',
+      'Lauf- oder Radtraining mit erhöhter Zugspannung auf der Kniescheibe',
+    ],
+    cameraFocusMale: {
+      target: { x: 0, y: 0.49, z: 0.03 },
+      position: { x: 0.24, y: 0.55, z: 0.98 },
+    },
+    cameraFocusFemale: {
+      target: { x: 0, y: 0.47, z: 0.03 },
+      position: { x: 0.24, y: 0.53, z: 0.95 },
+    },
+    painZones: [
+      {
+        centerMale: { x: 0.135, y: 0.485, z: 0.04 },
+        centerFemale: { x: 0.115, y: 0.47, z: 0.034 },
+        surfaceDir: { x: 0.22, y: -0.2, z: 0.95 },
+        radius: 0.088,
+        mirrorX: true,
+      },
+    ],
+    triggerPointIds: [
+      'trp_rectus_femoris',
+      'trp_vastus_medialis',
+      'trp_vastus_lateralis',
+      'trp_adductor_magnus',
+      'trp_gracilis',
+      'trp_tfl',
+    ],
+  },
+  {
+    id: 'kniekehle_hinten',
+    title: 'Kniekehle & Hinteres Knie',
+    medicalRegion: 'Regio genus posterior (Fossa poplitea)',
+    preferredView: 'back',
+    summary:
+      'Tiefe Schmerzen in der Kniekehle beim Strecken, Treppenabsteigen oder Bergabgehen stehen meist im Zusammenhang mit Kniekehlenmuskel, hinterem Oberschenkel und oberer Wade.',
+    typicalCauses: [
+      'Bergablaufen und häufiges Treppenabsteigen',
+      'Verkürzte hintere Oberschenkel- und Wadenmuskulatur durch langes Sitzen',
+      'Langes Hocken oder plötzliche Drehbewegungen im Kniegelenk',
+    ],
+    cameraFocusMale: {
+      target: { x: 0, y: 0.47, z: -0.06 },
+      position: { x: 0.24, y: 0.53, z: -0.98 },
+    },
+    cameraFocusFemale: {
+      target: { x: 0, y: 0.45, z: -0.06 },
+      position: { x: 0.24, y: 0.51, z: -0.95 },
+    },
+    painZones: [
+      {
+        centerMale: { x: 0.135, y: 0.465, z: -0.086 },
+        centerFemale: { x: 0.114, y: 0.451, z: -0.081 },
+        surfaceDir: { x: -0.05, y: 0.2, z: -0.98 },
+        radius: 0.085,
+        mirrorX: true,
+      },
+    ],
+    triggerPointIds: [
+      'trp_popliteus',
+      'trp_semitendinosus',
+      'trp_biceps_femoris',
+      'trp_gastrocnemius',
+    ],
+  },
+  {
+    id: 'fussruecken_zehen',
+    title: 'Fußrücken & Zehen',
+    medicalRegion: 'Regio dorsalis pedis & digitorum',
+    preferredView: 'front',
+    summary:
+      'Schmerzen auf dem Fußspann, vorne am Sprunggelenk oder in den Zehen entstehen häufig nicht im Fuß selbst, sondern durch Triggerpunkte im vorderen Unterschenkel.',
+    typicalCauses: [
+      'Langes Autofahren oder häufiges Anheben der Fußspitze beim Laufen',
+      'Eng geschnürtes oder zu steifes Schuhwerk',
+      'Ermüdung der Fußheber nach Bergauf-Gehen oder Joggen',
+    ],
+    cameraFocusMale: {
+      target: { x: 0, y: 0.11, z: 0.04 },
+      position: { x: 0.24, y: 0.36, z: 0.86 },
+    },
+    cameraFocusFemale: {
+      target: { x: 0, y: 0.1, z: 0.04 },
+      position: { x: 0.22, y: 0.34, z: 0.82 },
+    },
+    painZones: [
+      {
+        centerMale: { x: 0.205, y: 0.04, z: 0.06 },
+        centerFemale: { x: 0.15, y: 0.037, z: 0.06 },
+        surfaceDir: { x: 0.18, y: 0.88, z: 0.44 },
+        radius: 0.082,
+        mirrorX: true,
+      },
+    ],
+    triggerPointIds: [
+      'trp_extensor_digitorum_longus',
+      'trp_tibialis_anterior',
+      'trp_peroneus_longus',
+      'trp_abductor_hallucis',
     ],
   },
 ];

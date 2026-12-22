@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { BodyGender } from '../data/triggerPoints';
 
 export const MAX_PAIN_ZONES = 6;
+export const MAX_HOVER_ZONES = 4;
 
 export interface ActivePainZoneUniform {
   center: THREE.Vector3;
@@ -14,22 +15,43 @@ export interface PainZoneUniformHandles {
   uPainZoneDirs: { value: THREE.Vector3[] };
 }
 
-function createEmptyPainZoneUniforms(): PainZoneUniformHandles {
+export interface HoverZoneUniformHandles {
+  uHoverZones: { value: THREE.Vector4[] };
+  uHoverZoneDirs: { value: THREE.Vector3[] };
+}
+
+function createEmptyZoneUniformArray(count: number): {
+  zones: THREE.Vector4[];
+  dirs: THREE.Vector3[];
+} {
   const zones: THREE.Vector4[] = [];
   const dirs: THREE.Vector3[] = [];
-  for (let i = 0; i < MAX_PAIN_ZONES; i++) {
+  for (let i = 0; i < count; i++) {
     zones.push(new THREE.Vector4(0, -10, 0, 0.0));
     dirs.push(new THREE.Vector3(0, 0, 1));
   }
+  return { zones, dirs };
+}
+
+function createEmptyPainZoneUniforms(): PainZoneUniformHandles {
+  const { zones, dirs } = createEmptyZoneUniformArray(MAX_PAIN_ZONES);
   return {
     uPainZones: { value: zones },
     uPainZoneDirs: { value: dirs },
   };
 }
 
+function createEmptyHoverZoneUniforms(): HoverZoneUniformHandles {
+  const { zones, dirs } = createEmptyZoneUniformArray(MAX_HOVER_ZONES);
+  return {
+    uHoverZones: { value: zones },
+    uHoverZoneDirs: { value: dirs },
+  };
+}
+
 /**
- * Updates the shader-projected surface pain-zone uniforms on either
- * the realistic skin material or the The Ark hologram material.
+ * Updates the shader-projected active surface pain-zone uniforms on the
+ * The Ark hologram material.
  * Inactive slots use radius = 0.0 (avoiding uniform int loops on mobile GPUs).
  */
 export function updateMaterialPainZones(
@@ -59,45 +81,42 @@ export function updateMaterialPainZones(
   }
 }
 
-const GLSL_NOISE_HELPERS = /* glsl */ `
-float taSq(float v) {
-  return v * v;
-}
+/**
+ * Updates the subtle hover-preview pain-zone uniforms on the The Ark hologram
+ * material when hovering an anatomical zone with the pointer.
+ */
+export function updateMaterialHoverZones(
+  material: THREE.Material,
+  zones: ActivePainZoneUniform[],
+): void {
+  const handles = material.userData.hoverZoneUniforms as
+    | HoverZoneUniformHandles
+    | undefined;
+  if (!handles) return;
 
-float taHash(vec3 p) {
-  p = fract(p * 0.3183099 + 0.1);
-  p *= 17.0;
-  return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
-}
-
-float taNoise3(vec3 x) {
-  vec3 i = floor(x);
-  vec3 f = fract(x);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(
-    mix(mix(taHash(i + vec3(0.0,0.0,0.0)), taHash(i + vec3(1.0,0.0,0.0)), f.x),
-        mix(taHash(i + vec3(0.0,1.0,0.0)), taHash(i + vec3(1.0,1.0,0.0)), f.x), f.y),
-    mix(mix(taHash(i + vec3(0.0,0.0,1.0)), taHash(i + vec3(1.0,0.0,1.0)), f.x),
-        mix(taHash(i + vec3(0.0,1.0,1.0)), taHash(i + vec3(1.0,1.0,1.0)), f.x), f.y),
-    f.z
-  );
-}
-
-float taFbm(vec3 p) {
-  float v = 0.0;
-  float a = 0.5;
-  for (int i = 0; i < 3; i++) {
-    v += a * taNoise3(p);
-    p = p * 2.07 + vec3(13.1, 7.7, 5.3);
-    a *= 0.5;
+  const count = Math.min(zones.length, MAX_HOVER_ZONES);
+  for (let i = 0; i < MAX_HOVER_ZONES; i++) {
+    if (i < count) {
+      const z = zones[i];
+      handles.uHoverZones.value[i].set(
+        z.center.x,
+        z.center.y,
+        z.center.z,
+        Math.max(0.012, z.radius),
+      );
+      handles.uHoverZoneDirs.value[i].copy(z.normal).normalize();
+    } else {
+      handles.uHoverZones.value[i].set(0, -10, 0, 0.0);
+      handles.uHoverZoneDirs.value[i].set(0, 0, 1);
+    }
   }
-  return v;
 }
-`;
 
 const GLSL_PAIN_ZONE_EVAL = /* glsl */ `
 uniform vec4 uPainZones[${MAX_PAIN_ZONES}];
 uniform vec3 uPainZoneDirs[${MAX_PAIN_ZONES}];
+uniform vec4 uHoverZones[${MAX_HOVER_ZONES}];
+uniform vec3 uHoverZoneDirs[${MAX_HOVER_ZONES}];
 
 float evalSurfacePainZone(vec3 wp, vec3 wn) {
   float mask = 0.0;
@@ -116,22 +135,25 @@ float evalSurfacePainZone(vec3 wp, vec3 wn) {
   }
   return clamp(mask, 0.0, 1.0);
 }
-`;
 
-/**
- * Clean, zero-custom-shader PBR fallback skin material used automatically if
- * any mobile WebGL driver fails to compile the custom dermal shader.
- */
-export function createFallbackSkinMaterial(
-  gender: BodyGender,
-): THREE.MeshStandardMaterial {
-  return new THREE.MeshStandardMaterial({
-    color: gender === 'male' ? 0xd9a78b : 0xe3b69d,
-    roughness: 0.52,
-    metalness: 0.0,
-    side: THREE.FrontSide,
-  });
+float evalSurfaceHoverZone(vec3 wp, vec3 wn) {
+  float mask = 0.0;
+  for (int i = 0; i < ${MAX_HOVER_ZONES}; i++) {
+    float radius = uHoverZones[i].w;
+    if (radius > 0.005) {
+      vec3 center = uHoverZones[i].xyz;
+      float d = length(wp - center);
+      if (d < radius * 1.38) {
+        float normD = d / max(radius * 0.74, 0.01);
+        float radial = exp(-normD * normD * 1.25);
+        float sideAlign = smoothstep(-0.15, 0.38, dot(wn, uHoverZoneDirs[i]));
+        mask = max(mask, radial * sideAlign);
+      }
+    }
+  }
+  return clamp(mask, 0.0, 1.0);
 }
+`;
 
 /**
  * Zero-custom-shader translucent cyan fallback material used automatically if
@@ -149,151 +171,6 @@ export function createFallbackHoloMaterial(): THREE.MeshLambertMaterial {
     depthFunc: THREE.LessEqualDepth,
     side: THREE.FrontSide,
   });
-}
-
-/**
- * Creates a lifelike, UV-free studio human skin material featuring:
- * - Warm dermal subsurface scattering (SSS) wrap illumination & grazing translucency
- * - Triplanar 3D organic pore & epidermis roughness micro-variation
- * - Subtle anatomical tonal zones (cheeks, lips, eye sockets, joints)
- * - Soft crimson surface-projected pain zones (zero bleeding through the body)
- * - 100% Adreno/Mali mobile-safe GLSL (no pow(negative, 2.0) NaN or int-loop breaks)
- */
-export function createRealisticSkinMaterial(
-  gender: BodyGender,
-): THREE.MeshPhysicalMaterial {
-  const heightScale = gender === 'male' ? 1.69 : 1.639;
-  const baseColor = gender === 'male' ? 0xd9a78b : 0xe3b69d;
-  const painUniforms = createEmptyPainZoneUniforms();
-
-  const mat = new THREE.MeshPhysicalMaterial({
-    color: baseColor,
-    roughness: 0.48,
-    metalness: 0.0,
-    sheen: 0.42,
-    sheenRoughness: 0.62,
-    sheenColor: new THREE.Color(0xf9d7c4),
-    clearcoat: 0.06,
-    clearcoatRoughness: 0.64,
-    side: THREE.FrontSide,
-    transparent: false,
-    depthWrite: true,
-  });
-
-  mat.userData.painZoneUniforms = painUniforms;
-  mat.userData.taKind = 'skin';
-  mat.customProgramCacheKey = () => `ta-realistic-skin-v4-${gender}`;
-
-  mat.onBeforeCompile = (shader) => {
-    shader.uniforms.uBodyHeight = { value: heightScale };
-    shader.uniforms.uPainZones = painUniforms.uPainZones;
-    shader.uniforms.uPainZoneDirs = painUniforms.uPainZoneDirs;
-
-    shader.vertexShader = shader.vertexShader
-      .replace(
-        '#include <common>',
-        `#include <common>
-         varying vec3 vTaWorldPos;
-         varying vec3 vTaWorldNorm;`,
-      )
-      .replace(
-        '#include <worldpos_vertex>',
-        `#include <worldpos_vertex>
-         vTaWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
-         vTaWorldNorm = normalize(mat3(modelMatrix) * objectNormal);`,
-      );
-
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        '#include <common>',
-        `#include <common>
-         uniform float uBodyHeight;
-         varying vec3 vTaWorldPos;
-         varying vec3 vTaWorldNorm;
-         ${GLSL_NOISE_HELPERS}
-         ${GLSL_PAIN_ZONE_EVAL}`,
-      )
-      .replace(
-        '#include <color_fragment>',
-        `#include <color_fragment>
-         vec3 wp = vTaWorldPos;
-         vec3 wn = normalize(vTaWorldNorm);
-         float hNorm = clamp(wp.y / uBodyHeight, 0.0, 1.0);
-
-         // Multi-scale organic epidermis variation
-         float macroVar = taFbm(wp * 11.5);
-         float microPore = taNoise3(wp * 135.0);
-         float fineGrain = taNoise3(wp * 260.0);
-
-         vec3 rosyTone = vec3(0.89, 0.56, 0.48);
-         vec3 goldenTone = vec3(0.91, 0.75, 0.61);
-         vec3 coolShadowTone = vec3(0.76, 0.62, 0.56);
-
-         diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * (0.94 + macroVar * 0.12), 0.72);
-         diffuseColor.rgb = mix(diffuseColor.rgb, rosyTone, smoothstep(0.55, 0.85, macroVar) * 0.08);
-         diffuseColor.rgb = mix(diffuseColor.rgb, goldenTone, smoothstep(0.15, 0.45, macroVar) * 0.05);
-         diffuseColor.rgb *= (0.975 + (microPore * 0.65 + fineGrain * 0.35) * 0.05);
-
-         // Anatomical regional warmth using taSq() (never pow(negative, 2.0) -> avoids Adreno/Mali NaN)
-         float faceMask = smoothstep(0.87, 0.94, hNorm) * smoothstep(0.01, 0.06, wp.z);
-         float cheekWarmth = faceMask
-           * exp(-taSq((abs(wp.x) - 0.032) / 0.025))
-           * exp(-taSq((hNorm - 0.922) / 0.022));
-         diffuseColor.rgb = mix(diffuseColor.rgb, rosyTone * 0.98, cheekWarmth * 0.24);
-
-         float lipMask = faceMask
-           * exp(-taSq(wp.x / 0.024))
-           * exp(-taSq((hNorm - 0.896) / 0.009))
-           * smoothstep(0.055, 0.085, wp.z);
-         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.72, 0.38, 0.36), lipMask * 0.38);
-
-         float eyeSocketMask = faceMask
-           * exp(-taSq((abs(wp.x) - 0.027) / 0.017))
-           * exp(-taSq((hNorm - 0.942) / 0.013))
-           * smoothstep(-0.2, -0.55, wn.y);
-         diffuseColor.rgb *= (1.0 - eyeSocketMask * 0.14);
-
-         float kneeWarmth = exp(-taSq((hNorm - 0.285) / 0.045)) * smoothstep(-0.1, 0.5, wn.z);
-         float shoulderWarmth = exp(-taSq((hNorm - 0.81) / 0.06)) * smoothstep(0.10, 0.19, abs(wp.x));
-         diffuseColor.rgb = mix(diffuseColor.rgb, rosyTone, (kneeWarmth * 0.09 + shoulderWarmth * 0.08));
-
-         float downCrease = smoothstep(0.15, -0.82, wn.y);
-         diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * coolShadowTone, downCrease * 0.22);
-
-         float neckHollow = exp(-taSq((hNorm - 0.85) / 0.032)) * smoothstep(0.05, 0.0, abs(wp.x));
-         diffuseColor.rgb *= (1.0 - neckHollow * 0.07);
-
-         // Soft red pain-zone blush directly on the skin surface (never bleeds through)
-         float skinPainMask = evalSurfacePainZone(wp, wn);
-         vec3 painSurfaceTint = vec3(0.95, 0.16, 0.24);
-         diffuseColor.rgb = mix(diffuseColor.rgb, painSurfaceTint, skinPainMask * 0.58);`,
-      )
-      .replace(
-        '#include <roughnessmap_fragment>',
-        `#include <roughnessmap_fragment>
-         float skinPoreRough = taNoise3(vTaWorldPos * 165.0);
-         float skinZoneOil = smoothstep(0.88, 0.95, clamp(vTaWorldPos.y / uBodyHeight, 0.0, 1.0)) * smoothstep(0.04, 0.09, vTaWorldPos.z);
-         roughnessFactor = clamp(roughnessFactor + (skinPoreRough - 0.5) * 0.11 - skinZoneOil * 0.07, 0.34, 0.68);`,
-      )
-      .replace(
-        '#include <dithering_fragment>',
-        `// Warm dermal subsurface scattering (SSS) wrap + grazing translucency + gentle pain-zone radiance
-         vec3 sssViewDir = normalize(cameraPosition - vTaWorldPos);
-         vec3 sssNorm = normalize(vTaWorldNorm);
-         vec3 sssKeyDir = normalize(vec3(1.8, 2.6, 2.5));
-         float ndl = dot(sssNorm, sssKeyDir);
-         float wrapBand = clamp((ndl + 0.45) / 1.45, 0.0, 1.0) - clamp(ndl, 0.0, 1.0);
-         float fresnelBase = max(1.0 - clamp(abs(dot(sssNorm, sssViewDir)), 0.0, 1.0), 0.0001);
-         float fresnelSss = pow(fresnelBase, 2.35);
-         vec3 dermalScatter = vec3(0.92, 0.36, 0.22) * (wrapBand * 0.14 + fresnelSss * 0.095);
-         float painEmit = evalSurfacePainZone(vTaWorldPos, sssNorm);
-         vec3 painGlow = vec3(0.98, 0.18, 0.28) * painEmit * 0.28;
-         gl_FragColor.rgb += (dermalScatter + painGlow) * gl_FragColor.a;
-         #include <dithering_fragment>`,
-      );
-  };
-
-  return mat;
 }
 
 /**
@@ -317,6 +194,7 @@ export function createHoloDepthPrepassMaterial(): THREE.MeshBasicMaterial {
  * Semi-transparent "The Ark" Sci-Fi cyan hologram material with:
  * - Deep navy-cyan translucent interior + crisp ice-cyan Fresnel silhouette edges
  * - Fine horizontal medical scanlines & delicate anatomical contour shading
+ * - Subtle amber-coral hover-preview highlight when inspecting clickable pain zones
  * - Surface-projected crimson pain-zone glow matching the active pain region
  */
 export function createTheArkHoloMaterial(
@@ -324,12 +202,15 @@ export function createTheArkHoloMaterial(
 ): THREE.ShaderMaterial {
   const heightScale = gender === 'male' ? 1.69 : 1.639;
   const painUniforms = createEmptyPainZoneUniforms();
+  const hoverUniforms = createEmptyHoverZoneUniforms();
 
   const mat = new THREE.ShaderMaterial({
     uniforms: {
       uBodyHeight: { value: heightScale },
       uPainZones: painUniforms.uPainZones,
       uPainZoneDirs: painUniforms.uPainZoneDirs,
+      uHoverZones: hoverUniforms.uHoverZones,
+      uHoverZoneDirs: hoverUniforms.uHoverZoneDirs,
     },
     vertexShader: /* glsl */ `
       varying vec3 vWorldPos;
@@ -392,6 +273,15 @@ export function createTheArkHoloMaterial(
           alpha = clamp(alpha + painMask * 0.26, 0.22, 0.94);
         }
 
+        // Subtle warm-coral hover preview highlight on unselected clickable zones
+        float hoverMask = evalSurfaceHoverZone(vWorldPos, wn) * (1.0 - painMask * 0.85);
+        if (hoverMask > 0.001) {
+          vec3 hoverColor = vec3(1.0, 0.54, 0.36);
+          col = mix(col, hoverColor, hoverMask * 0.44);
+          col += hoverColor * hoverMask * 0.16;
+          alpha = clamp(alpha + hoverMask * 0.15, 0.22, 0.92);
+        }
+
         gl_FragColor = vec4(col, alpha);
       }
     `,
@@ -403,5 +293,6 @@ export function createTheArkHoloMaterial(
   });
 
   mat.userData.painZoneUniforms = painUniforms;
+  mat.userData.hoverZoneUniforms = hoverUniforms;
   return mat;
 }

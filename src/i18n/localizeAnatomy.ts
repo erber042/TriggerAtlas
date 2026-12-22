@@ -3,12 +3,14 @@ import type { AnatomyLocalePack, Locale } from './types';
 import { ANATOMY_EN } from './dataEn';
 import { ANATOMY_KO } from './dataKo';
 import { ANATOMY_RU } from './dataRu';
+import { ANATOMY_CS } from './dataCs';
 import { UI_STRINGS } from './ui';
 
 const PACKS: Partial<Record<Locale, AnatomyLocalePack>> = {
   en: ANATOMY_EN,
   ko: ANATOMY_KO,
   ru: ANATOMY_RU,
+  cs: ANATOMY_CS,
 };
 
 export interface LocalizedRegion extends PainRegion {

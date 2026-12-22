@@ -10,7 +10,6 @@ import {
   getPointSurfaceDir,
   getTriggerPointsForRegion,
   type BodyGender,
-  type BodySurfaceMode,
   type CameraPreset,
   type PainRegion,
   type Vec3Tuple,
@@ -19,10 +18,9 @@ import { useLocale } from '../i18n/LocaleContext';
 import { localizeRegion, localizeTriggerPoint } from '../i18n/localizeAnatomy';
 import {
   createFallbackHoloMaterial,
-  createFallbackSkinMaterial,
   createHoloDepthPrepassMaterial,
-  createRealisticSkinMaterial,
   createTheArkHoloMaterial,
+  updateMaterialHoverZones,
   updateMaterialPainZones,
   type ActivePainZoneUniform,
 } from '../three/anatomyMaterials';
@@ -30,7 +28,7 @@ import { loadEmbeddedAnatomyBuffer } from '../three/embeddedModels';
 
 interface AnatomyViewportProps {
   gender: BodyGender;
-  surfaceMode: BodySurfaceMode;
+  showAllPoints: boolean;
   selectedRegionId: string | null;
   selectedPointId: string | null;
   cameraPresetRequest: { preset: CameraPreset; nonce: number } | null;
@@ -42,9 +40,6 @@ interface LoadedBodyRig {
   root: THREE.Group;
   skinMeshes: THREE.Mesh[];
   holoDepthMeshes: THREE.Mesh[];
-  skinMaterial: THREE.MeshPhysicalMaterial;
-  fallbackSkinMaterial: THREE.MeshStandardMaterial;
-  useFallbackSkin: boolean;
   holoMaterial: THREE.ShaderMaterial;
   fallbackHoloMaterial: THREE.MeshLambertMaterial;
   useFallbackHolo: boolean;
@@ -65,6 +60,7 @@ interface MarkerRuntimeEntry {
 
 const _vec3A = new THREE.Vector3();
 const _vec3B = new THREE.Vector3();
+const _zoneDir = new THREE.Vector3();
 const _viewDir = new THREE.Vector3();
 const _rayOrigin = new THREE.Vector3();
 const _rayDir = new THREE.Vector3();
@@ -116,9 +112,9 @@ function createArkScannerFloorTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function findClosestPainRegion(
+export function findClosestPainRegion(
   hitPoint: THREE.Vector3,
-  hitNormalZ: number,
+  hitNormal: THREE.Vector3,
   gender: BodyGender,
 ): PainRegion | null {
   let bestRegion: PainRegion | null = null;
@@ -127,24 +123,24 @@ function findClosestPainRegion(
   for (const region of PAIN_REGIONS) {
     for (const zone of region.painZones) {
       const c = gender === 'male' ? zone.centerMale : zone.centerFemale;
-      const zoneBack = zone.surfaceDir.z < -0.35;
-      const zoneFront = zone.surfaceDir.z > 0.35;
-      const sidePenalty =
-        (zoneBack && hitNormalZ > 0.45) || (zoneFront && hitNormalZ < -0.45)
-          ? 0.28
-          : 0;
+      const sides: (1 | -1)[] = zone.mirrorX ? [1, -1] : [1];
 
-      _vec3A.set(c.x, c.y, c.z);
-      const d1 = hitPoint.distanceTo(_vec3A) + sidePenalty;
-      if (d1 < bestScore) {
-        bestScore = d1;
-        bestRegion = region;
-      }
-      if (zone.mirrorX) {
-        _vec3B.set(-c.x, c.y, c.z);
-        const d2 = hitPoint.distanceTo(_vec3B) + sidePenalty;
-        if (d2 < bestScore) {
-          bestScore = d2;
+      for (const s of sides) {
+        _vec3A.set(c.x * s, c.y, c.z);
+        _zoneDir
+          .set(zone.surfaceDir.x * s, zone.surfaceDir.y, zone.surfaceDir.z)
+          .normalize();
+
+        const dot = hitNormal.dot(_zoneDir);
+        const alignPenalty =
+          dot < -0.15 ? 0.36 : dot < 0.38 ? (0.38 - dot) * 0.44 : 0;
+
+        const dist = hitPoint.distanceTo(_vec3A);
+        const radiusBias = (dist / Math.max(0.055, zone.radius)) * 0.012;
+        const score = dist * 0.88 + radiusBias + alignPenalty;
+
+        if (score < bestScore) {
+          bestScore = score;
           bestRegion = region;
         }
       }
@@ -254,7 +250,7 @@ function getCameraForPreset(
 
 export function AnatomyViewport({
   gender,
-  surfaceMode,
+  showAllPoints,
   selectedRegionId,
   selectedPointId,
   cameraPresetRequest,
@@ -281,7 +277,7 @@ export function AnatomyViewport({
 
   const stateRef = useRef({
     gender,
-    surfaceMode,
+    showAllPoints,
     selectedRegionId,
     selectedPointId,
     locale,
@@ -289,7 +285,7 @@ export function AnatomyViewport({
   });
   stateRef.current = {
     gender,
-    surfaceMode,
+    showAllPoints,
     selectedRegionId,
     selectedPointId,
     locale,
@@ -648,12 +644,11 @@ export function AnatomyViewport({
 
     const gltfLoader = new GLTFLoader();
 
-    // Auto-fallback to clean standard materials if any mobile driver rejects custom shader compilation
+    // Auto-fallback to clean translucent Holo material if any mobile driver rejects custom shader compilation
     renderer.debug.onShaderError = (_gl, _program, _vs, _fs) => {
       let switched = false;
       for (const rig of [rigs.male, rigs.female]) {
-        if (rig && (!rig.useFallbackSkin || !rig.useFallbackHolo)) {
-          rig.useFallbackSkin = true;
+        if (rig && !rig.useFallbackHolo) {
           rig.useFallbackHolo = true;
           switched = true;
         }
@@ -701,13 +696,12 @@ export function AnatomyViewport({
     }
 
     /**
-     * Updates every trigger point's visibility and depth behavior against the current camera:
-     * - Skin mode: strictly hides points on the far/back side so nothing shines through the body.
-     * - Holo mode: keeps facing points crisp & bright while softly dimming rear-side points.
-     * - 50-point clarity: scales down & softens non-region markers when a region or point is focused.
+     * Updates every visible trigger point's appearance and depth behavior against the current camera:
+     * - Facing points stay crisp & bright (amber when selected, cyan when active).
+     * - Rear-side points remain softly ghosted through the semi-transparent Holo silhouette.
+     * - Non-region points dim when "Show all points" is on alongside an active region/point.
      */
     function updateMarkerVisibilityForCamera() {
-      const isHolo = stateRef.current.surfaceMode === 'holo';
       const hasActiveSelection = Boolean(
         stateRef.current.selectedRegionId || stateRef.current.selectedPointId,
       );
@@ -718,13 +712,6 @@ export function AnatomyViewport({
         const facingDot = entry.surfaceNormal.dot(_viewDir);
         const isFront = facingDot > 0.08;
         entry.isFrontFacing = isFront;
-
-        if (!isHolo && !isFront) {
-          // Skin mode: strictly hidden on the camera-away side
-          entry.holder.visible = false;
-          continue;
-        }
-
         entry.holder.visible = true;
 
         if (isFront) {
@@ -902,36 +889,85 @@ export function AnatomyViewport({
       });
     }
 
+    const snappedRegionZoneCache = new Map<string, ActivePainZoneUniform[]>();
+
+    function getSnappedZonesForRegion(
+      region: PainRegion,
+      g: BodyGender,
+      snapSurfaceMeshes: THREE.Mesh[],
+    ): ActivePainZoneUniform[] {
+      const cacheKey = `${g}:${region.id}`;
+      const cached = snappedRegionZoneCache.get(cacheKey);
+      if (cached) return cached;
+
+      const uniforms: ActivePainZoneUniform[] = [];
+      for (const zone of region.painZones) {
+        const baseCenter = g === 'male' ? zone.centerMale : zone.centerFemale;
+        const sides: (1 | -1)[] = zone.mirrorX ? [1, -1] : [1];
+        for (const s of sides) {
+          const snapped = snapToMeshSurface(
+            { x: baseCenter.x * s, y: baseCenter.y, z: baseCenter.z },
+            {
+              x: zone.surfaceDir.x * s,
+              y: zone.surfaceDir.y,
+              z: zone.surfaceDir.z,
+            },
+            snapSurfaceMeshes,
+            0.0,
+          );
+          uniforms.push({
+            center: snapped.pos,
+            normal: snapped.normal,
+            radius: zone.radius,
+          });
+        }
+      }
+      if (snapSurfaceMeshes.length > 0) {
+        snappedRegionZoneCache.set(cacheKey, uniforms);
+      }
+      return uniforms;
+    }
+
     function syncVisibility() {
-      const { gender: g, surfaceMode: mode } = stateRef.current;
+      const { gender: g } = stateRef.current;
 
       if (rigs.male) rigs.male.root.visible = g === 'male';
       if (rigs.female) rigs.female.root.visible = g === 'female';
 
-      const isHolo = mode === 'holo';
       const loaded = [rigs.male, rigs.female].filter(
         (r): r is LoadedBodyRig => Boolean(r),
       );
 
       for (const rig of loaded) {
-        const activeSkinMat = rig.useFallbackSkin
-          ? rig.fallbackSkinMaterial
-          : rig.skinMaterial;
         const activeHoloMat = rig.useFallbackHolo
           ? rig.fallbackHoloMaterial
           : rig.holoMaterial;
         for (const sm of rig.skinMeshes) {
-          sm.material = isHolo ? activeHoloMat : activeSkinMat;
-          sm.castShadow = !isHolo && enableShadows;
-          sm.receiveShadow = !isHolo && enableShadows;
-          sm.renderOrder = isHolo ? 5 : 2;
+          sm.material = activeHoloMat;
+          sm.castShadow = false;
+          sm.receiveShadow = false;
+          sm.renderOrder = 5;
         }
         for (const dm of rig.holoDepthMeshes) {
-          dm.visible = isHolo && !rig.useFallbackHolo;
+          dm.visible = !rig.useFallbackHolo;
         }
       }
 
       requestRender();
+    }
+
+    let hoveredRegionId: string | null = null;
+
+    function clearHoveredZone(shouldRender = true) {
+      if (hoveredRegionId === null) return;
+      hoveredRegionId = null;
+      const activeRig = rigs[stateRef.current.gender];
+      if (activeRig) {
+        updateMaterialHoverZones(activeRig.holoMaterial, []);
+      }
+      if (shouldRender) {
+        requestRender();
+      }
     }
 
     function syncMarkers() {
@@ -943,6 +979,7 @@ export function AnatomyViewport({
 
       const {
         gender: g,
+        showAllPoints: showAll,
         selectedRegionId: regId,
         selectedPointId: ptId,
       } = stateRef.current;
@@ -960,37 +997,20 @@ export function AnatomyViewport({
         ? PAIN_REGIONS.find((r) => r.id === regId) ?? null
         : null;
 
-      // Project soft red pain zones directly onto the skin & holo surface shaders
-      const activePainUniforms: ActivePainZoneUniform[] = [];
-      if (activeRegion && activeRig) {
-        for (const zone of activeRegion.painZones) {
-          const baseCenter = g === 'male' ? zone.centerMale : zone.centerFemale;
-          const sides: (1 | -1)[] = zone.mirrorX ? [1, -1] : [1];
-          for (const s of sides) {
-            const snapped = snapToMeshSurface(
-              { x: baseCenter.x * s, y: baseCenter.y, z: baseCenter.z },
-              {
-                x: zone.surfaceDir.x * s,
-                y: zone.surfaceDir.y,
-                z: zone.surfaceDir.z,
-              },
-              snapSurfaceMeshes,
-              0.0,
-            );
-            activePainUniforms.push({
-              center: snapped.pos,
-              normal: snapped.normal,
-              radius: zone.radius,
-            });
-          }
+      // Project soft crimson pain zones directly onto the Holo surface shader
+      const activePainUniforms: ActivePainZoneUniform[] =
+        activeRegion && activeRig
+          ? getSnappedZonesForRegion(activeRegion, g, snapSurfaceMeshes)
+          : [];
+
+      if (activeRig) {
+        updateMaterialPainZones(activeRig.holoMaterial, activePainUniforms);
+        if (hoveredRegionId && hoveredRegionId === regId) {
+          hoveredRegionId = null;
+          updateMaterialHoverZones(activeRig.holoMaterial, []);
         }
       }
-      if (activeRig) {
-        updateMaterialPainZones(activeRig.skinMaterial, activePainUniforms);
-        updateMaterialPainZones(activeRig.holoMaterial, activePainUniforms);
-      }
 
-      // Keep ALL 50 calibrated trigger points visible, clearly highlighting the active region/point
       const highlightedIds = new Set<string>();
       if (activeRegion) {
         for (const p of getTriggerPointsForRegion(activeRegion.id)) {
@@ -1000,12 +1020,20 @@ export function AnatomyViewport({
       if (ptId) {
         highlightedIds.add(ptId);
       }
+
+      // Clean Holo by default: show 0 points unless a region/point is selected or "Show all points" is enabled
+      const pointsToRender = showAll
+        ? TRIGGER_POINTS
+        : highlightedIds.size > 0
+          ? TRIGGER_POINTS.filter((tp) => highlightedIds.has(tp.id))
+          : [];
+
       const hasActiveSelection = Boolean(activeRegion || ptId);
       const currentLocale = stateRef.current.locale;
 
-      for (const tp of TRIGGER_POINTS) {
+      for (const tp of pointsToRender) {
         const isSelected = tp.id === ptId;
-        const isDimmed = hasActiveSelection && !highlightedIds.has(tp.id);
+        const isDimmed = showAll && hasActiveSelection && !highlightedIds.has(tp.id);
         const localizedTp = localizeTriggerPoint(tp, currentLocale);
         const sidesToRender: ('left' | 'right')[] = tp.bilateral
           ? ['left', 'right']
@@ -1118,8 +1146,6 @@ export function AnatomyViewport({
           const root = await parseGlbBuffer(buffer);
           if (disposed) return;
 
-          const skinMaterial = createRealisticSkinMaterial(targetGender);
-          const fallbackSkinMaterial = createFallbackSkinMaterial(targetGender);
           const holoMaterial = createTheArkHoloMaterial(targetGender);
           const fallbackHoloMaterial = createFallbackHoloMaterial();
           const skinMeshes: THREE.Mesh[] = [];
@@ -1147,13 +1173,10 @@ export function AnatomyViewport({
             }
 
             if (isSkin) {
-              mesh.material =
-                stateRef.current.surfaceMode === 'holo'
-                  ? holoMaterial
-                  : skinMaterial;
-              mesh.castShadow = enableShadows;
-              mesh.receiveShadow = enableShadows;
-              mesh.renderOrder = 2;
+              mesh.material = holoMaterial;
+              mesh.castShadow = false;
+              mesh.receiveShadow = false;
+              mesh.renderOrder = 5;
               skinMeshes.push(mesh);
 
               // Sibling depth pre-pass mesh prevents self-overlapping transparency in Holo mode
@@ -1165,7 +1188,7 @@ export function AnatomyViewport({
               depthMesh.quaternion.copy(mesh.quaternion);
               depthMesh.scale.copy(mesh.scale);
               depthMesh.renderOrder = 1;
-              depthMesh.visible = stateRef.current.surfaceMode === 'holo';
+              depthMesh.visible = true;
               mesh.parent?.add(depthMesh);
               holoDepthMeshes.push(depthMesh);
             } else {
@@ -1177,16 +1200,11 @@ export function AnatomyViewport({
             root,
             skinMeshes,
             holoDepthMeshes,
-            skinMaterial,
-            fallbackSkinMaterial,
-            useFallbackSkin: false,
             holoMaterial,
             fallbackHoloMaterial,
             useFallbackHolo: false,
             dispose: () => {
               geometriesToDispose.forEach((g) => g.dispose());
-              skinMaterial.dispose();
-              fallbackSkinMaterial.dispose();
               holoMaterial.dispose();
               fallbackHoloMaterial.dispose();
             },
@@ -1335,20 +1353,21 @@ export function AnatomyViewport({
 
       if (bodyHits.length > 0) {
         const hit = bodyHits[0];
-        let normalZ = 0;
         if (hit.face) {
           _hitNormal
             .copy(hit.face.normal)
             .transformDirection(hit.object.matrixWorld)
             .normalize();
-          normalZ = _hitNormal.z;
+        } else {
+          _hitNormal.set(0, 0, 1);
         }
         const region = findClosestPainRegion(
           hit.point,
-          normalZ,
+          _hitNormal,
           stateRef.current.gender,
         );
         if (region) {
+          clearHoveredZone(false);
           callbacksRef.current.onSelectRegion(region.id);
         }
       }
@@ -1374,37 +1393,58 @@ export function AnatomyViewport({
           | string
           | undefined;
         renderer.domElement.style.cursor = 'pointer';
+        clearHoveredZone(true);
         setHoverLabel(lbl ?? null);
         return;
       }
 
       if (bodyHits.length > 0) {
         const hit = bodyHits[0];
-        let normalZ = 0;
         if (hit.face) {
           _hitNormal
             .copy(hit.face.normal)
             .transformDirection(hit.object.matrixWorld)
             .normalize();
-          normalZ = _hitNormal.z;
+        } else {
+          _hitNormal.set(0, 0, 1);
         }
-        const region = findClosestPainRegion(
-          hit.point,
-          normalZ,
-          stateRef.current.gender,
-        );
+        const g = stateRef.current.gender;
+        const region = findClosestPainRegion(hit.point, _hitNormal, g);
         renderer.domElement.style.cursor = 'pointer';
         if (region) {
           const locRegion = localizeRegion(region, stateRef.current.locale);
           setHoverLabel(
             `${stateRef.current.ui.viewport.legendPainZone}: ${locRegion.localizedTitle}`,
           );
+          if (region.id === stateRef.current.selectedRegionId) {
+            clearHoveredZone(true);
+          } else if (hoveredRegionId !== region.id) {
+            hoveredRegionId = region.id;
+            const activeRig = rigs[g];
+            if (activeRig) {
+              const hoverUniforms = getSnappedZonesForRegion(
+                region,
+                g,
+                activeRig.skinMeshes,
+              );
+              updateMaterialHoverZones(activeRig.holoMaterial, hoverUniforms);
+              requestRender();
+            }
+          }
         } else {
+          clearHoveredZone(true);
           setHoverLabel(null);
         }
         return;
       }
 
+      clearHoveredZone(true);
+      renderer.domElement.style.cursor = 'grab';
+      setHoverLabel(null);
+    };
+
+    const onPointerLeave = () => {
+      clearHoveredZone(true);
       renderer.domElement.style.cursor = 'grab';
       setHoverLabel(null);
     };
@@ -1413,6 +1453,7 @@ export function AnatomyViewport({
     renderer.domElement.addEventListener('pointerup', onPointerUp);
     renderer.domElement.addEventListener('pointercancel', onPointerCancel);
     renderer.domElement.addEventListener('pointermove', onPointerMove);
+    renderer.domElement.addEventListener('pointerleave', onPointerLeave);
 
     const handleResize = () => {
       if (!container || disposed) return;
@@ -1469,6 +1510,7 @@ export function AnatomyViewport({
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
       renderer.domElement.removeEventListener('pointercancel', onPointerCancel);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
+      renderer.domElement.removeEventListener('pointerleave', onPointerLeave);
       renderer.domElement.removeEventListener(
         'webglcontextlost',
         handleContextLost,
@@ -1515,13 +1557,9 @@ export function AnatomyViewport({
   }, [gender]);
 
   useEffect(() => {
-    sceneApiRef.current?.syncVisibility();
-  }, [surfaceMode]);
-
-  useEffect(() => {
     setHoverLabel(null);
     sceneApiRef.current?.syncMarkers();
-  }, [selectedRegionId, selectedPointId, locale]);
+  }, [selectedRegionId, selectedPointId, showAllPoints, locale]);
 
   useEffect(() => {
     if (!selectedRegionId) return;

@@ -13,7 +13,13 @@ import { UI_STRINGS, type UiStrings } from './ui';
 const LS_LOCALE = 'triggeratlas_lang_v1';
 
 function isSupportedLocale(value: string | null | undefined): value is Locale {
-  return value === 'de' || value === 'en' || value === 'ko' || value === 'ru';
+  return (
+    value === 'de' ||
+    value === 'en' ||
+    value === 'ko' ||
+    value === 'ru' ||
+    value === 'cs'
+  );
 }
 
 export function detectInitialLocale(): Locale {
